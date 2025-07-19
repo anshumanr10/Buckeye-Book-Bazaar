@@ -1,7 +1,7 @@
 # Author Yunfeng Wang 07/18/2025
 # app/controllers/book_informations_controller.rb
 
-class BookInformationsController < ApplicationController
+class BookInformationController < ApplicationController
   # Display all book records
   def index
     @books = BookInformation.all

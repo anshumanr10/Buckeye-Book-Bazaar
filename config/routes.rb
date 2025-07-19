@@ -23,6 +23,27 @@ Rails.application.routes.draw do
   # author Yunfeng Wang
   # Root path
   # root 'book_informations#index'
+<<<<<<< HEAD
+  # Root path
+  root "book_informations#index"
   # Book info routes
   resources :book_informations
+=======
+  #Root path
+ #root 'book_information#index'
+  # Book info routes
+  resources :book_information
+  get "books", to: "book_information#index", as: "books_home"
+  
+>>>>>>> 3928ca8 (Set up BookInformation views and controller; implemented index and new actions with Bootstrap styling)
+
+
+
+  # @author Oliver Shen 7/19/2025
+  # Book Listings route
+  resources :book_listings
 end
+<<<<<<< HEAD
+s
+=======
+>>>>>>> 3928ca8 (Set up BookInformation views and controller; implemented index and new actions with Bootstrap styling)

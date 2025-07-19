@@ -23,6 +23,17 @@ ActiveRecord::Schema[8.0].define(version: 2025_07_19_061431) do
     t.datetime "updated_at", null: false
   end
 
+  # @author Oliver Shen 7/19/2025
+  create_table "book_listings", force: :cascade do |t|
+    t.string "isbn"
+    t.decimal "listing_price"
+    t.string "condition"
+    t.integer "user_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_book_listings_on_user_id"
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "email", default: "", null: false
     t.string "encrypted_password", default: "", null: false
@@ -39,4 +50,6 @@ ActiveRecord::Schema[8.0].define(version: 2025_07_19_061431) do
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
+
+  add_foreign_key "book_listings", "users"
 end

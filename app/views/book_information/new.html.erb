@@ -1,0 +1,41 @@
+<!-- author Yunfeng Wang 07/18/2025-->
+<h1 class="mb-4">Add New Book</h1>
+
+<%= form_with(model: @book, url: book_information_index_path, local: true) do |form| %>
+  <div class="mb-3">
+    <%= form.label :isbn, class: "form-label" %>
+    <%= form.text_field :isbn, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :title, class: "form-label" %>
+    <%= form.text_field :title, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :author, class: "form-label" %>
+    <%= form.text_field :author, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :genre, class: "form-label" %>
+    <%= form.text_field :genre, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :description, class: "form-label" %>
+    <%= form.text_area :description, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :keywords, class: "form-label" %>
+    <%= form.text_field :keywords, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :categories, class: "form-label" %>
+    <%= form.text_field :categories, class: "form-control" %>
+  </div>
+
+  <%= form.submit "Create Book", class: "btn btn-primary" %>
+<% end %>
