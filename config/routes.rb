@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  get "users/index"
   get "home/index"
   devise_for :users
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
@@ -16,14 +17,12 @@ Rails.application.routes.draw do
 
   # @author Anshuman Ranjan
   root to: "home#index"
-  # ####
+  get "/users", to: "users#index"
+  #####
 
   # author Yunfeng Wang
-  #Root path
-  root 'book_informations#index'
+  # Root path
+  # root 'book_informations#index'
   # Book info routes
   resources :book_informations
-  
-
 end
-s

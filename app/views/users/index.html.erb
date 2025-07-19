@@ -1,0 +1,22 @@
+<!-- @author Anshuman Ranjan -->
+<!-- Basic list showing all the users currently in the Users DB -->
+
+<h1>All Users</h1>
+
+<table>
+  <tr>
+    <th>First Name</th>
+    <th>Last Name</th>
+    <th>Email</th>
+    <th>OSU ID</th>
+  </tr>
+
+  <% @users.each do |user| %>
+    <tr>
+      <td><%= user.first_name %></td>
+      <td><%= user.last_name %></td>
+      <td><%= user.email %></td>
+      <td><%= user.osu_id %></td>
+    </tr>
+  <% end %>
+</table>
