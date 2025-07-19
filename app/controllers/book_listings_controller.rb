@@ -1,3 +1,4 @@
+# @author Oliver Shen 7/19/2025
 class BookListingsController < ApplicationController
   before_action :set_book_listing, only: %i[ show edit update destroy ]
 
