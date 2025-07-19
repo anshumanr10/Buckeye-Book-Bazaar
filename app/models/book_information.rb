@@ -1,0 +1,2 @@
+class BookInformation < ApplicationRecord
+end
