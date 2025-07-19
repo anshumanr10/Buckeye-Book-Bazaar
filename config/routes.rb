@@ -21,14 +21,12 @@ Rails.application.routes.draw do
   #####
 
   # author Yunfeng Wang
-  # Root path
-  # root 'book_informations#index'
-  # Root path
-  # root "book_informations#index"
+  #Root path
+  #root 'book_information#index'
   # Book info routes
-  resources :book_informations
+  resources :book_information
   get "books", to: "book_information#index", as: "books_home"
-
+  
   # @author Oliver Shen 7/19/2025
   # Book Listings route
   resources :book_listings

@@ -23,7 +23,6 @@ ActiveRecord::Schema[8.0].define(version: 2025_07_19_061431) do
     t.datetime "updated_at", null: false
   end
 
-  # @author Oliver Shen 7/19/2025
   create_table "book_listings", force: :cascade do |t|
     t.string "isbn"
     t.decimal "listing_price"
