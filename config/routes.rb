@@ -17,4 +17,13 @@ Rails.application.routes.draw do
   # @author Anshuman Ranjan
   root to: "home#index"
   # ####
+
+  # author Yunfeng Wang
+  #Root path
+  root 'book_informations#index'
+  # Book info routes
+  resources :book_informations
+  
+
 end
+s
