@@ -1,0 +1,55 @@
+<!-- author: Yunfeng Wang 07/19/2025 -->
+<h1 class="mb-4">Edit Book Information</h1>
+
+<!-- Reuse the same form structure used in new.html.erb -->
+<%= form_with(model: @book, local: true) do |form| %>
+  <!-- ISBN -->
+  <div class="mb-3">
+    <%= form.label :isbn, class: "form-label" %>
+    <%= form.text_field :isbn, class: "form-control" %>
+  </div>
+
+  <!-- Title -->
+  <div class="mb-3">
+    <%= form.label :title, class: "form-label" %>
+    <%= form.text_field :title, class: "form-control" %>
+  </div>
+
+  <!-- Author -->
+  <div class="mb-3">
+    <%= form.label :author, class: "form-label" %>
+    <%= form.text_field :author, class: "form-control" %>
+  </div>
+
+  <!-- Genre -->
+  <div class="mb-3">
+    <%= form.label :genre, class: "form-label" %>
+    <%= form.text_field :genre, class: "form-control" %>
+  </div>
+
+  <!-- Description -->
+  <div class="mb-3">
+    <%= form.label :description, class: "form-label" %>
+    <%= form.text_area :description, class: "form-control" %>
+  </div>
+
+  <!-- Keywords -->
+  <div class="mb-3">
+    <%= form.label :keywords, class: "form-label" %>
+    <%= form.text_field :keywords, class: "form-control" %>
+  </div>
+
+  <!-- Categories -->
+  <div class="mb-3">
+    <%= form.label :categories, class: "form-label" %>
+    <%= form.text_field :categories, class: "form-control" %>
+  </div>
+
+  <!-- Submit button -->
+  <%= form.submit "Update Book", class: "btn btn-success" %>
+<% end %>
+
+<!-- Link back to the show page -->
+<div class="mt-4">
+  <%= link_to "Back to Book Details", book_information_path(@book), class: "btn btn-secondary" %>
+</div>

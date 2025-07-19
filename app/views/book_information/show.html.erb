@@ -1,0 +1,52 @@
+<!-- author Yunfeng Wang 07/19/2025 -->
+<h1 class="mb-4">Book Details</h1>
+
+<!-- Display each book attribute -->
+<ul class="list-group">
+  <!-- ISBN -->
+  <li class="list-group-item">
+    <strong>ISBN:</strong>
+    <%= @book.isbn %>
+  </li>
+
+  <!-- Title -->
+  <li class="list-group-item">
+    <strong>Title:</strong>
+    <%= @book.title %>
+  </li>
+
+  <!-- Author -->
+  <li class="list-group-item">
+    <strong>Author:</strong>
+    <%= @book.author %>
+  </li>
+
+  <!-- Genre -->
+  <li class="list-group-item">
+    <strong>Genre:</strong>
+    <%= @book.genre %>
+  </li>
+
+  <!-- Description -->
+  <li class="list-group-item">
+    <strong>Description:</strong>
+    <%= @book.description %>
+  </li>
+
+  <!-- Keywords -->
+  <li class="list-group-item">
+    <strong>Keywords:</strong>
+    <%= @book.keywords %>
+  </li>
+
+  <!-- Categories -->
+  <li class="list-group-item">
+    <strong>Categories:</strong>
+    <%= @book.categories %>
+  </li>
+</ul>
+
+<!-- Back to index -->
+<div class="mt-4">
+  <%= link_to "Back to All Books", book_information_index_path, class: "btn btn-secondary" %>
+</div>
