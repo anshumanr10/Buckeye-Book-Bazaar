@@ -1,0 +1,14 @@
+<h1>Wishlists#new</h1>
+<p>Find me in app/views/wishlists/new.html.erb</p>
+
+<%= form_with model: @wishlist do |form| %>
+	<div>
+		<%= form.label :user %>
+		<%= form.text_field :user %>
+	</div>
+	<div>
+		<%= form.label :isbn %>
+		<%= form.number_field :isbn %>
+	</div>
+	<%= form.submit %>
+<% end %>

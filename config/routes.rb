@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  get "book_purchases/new"
+  get "wishlists/new"
   get "users/index"
   get "home/index"
   devise_for :users
@@ -30,4 +32,9 @@ Rails.application.routes.draw do
   # @author Oliver Shen 7/19/2025
   # Book Listings route
   resources :book_listings
+
+  # Author Sam Cubberly
+  resources :book_purchases
+  resources :wishlists
+
 end
