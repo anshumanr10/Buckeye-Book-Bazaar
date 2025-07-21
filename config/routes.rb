@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  get "landing/index"
   get "book_purchases/new"
   get "wishlists/new"
   get "users/index"
@@ -18,9 +19,14 @@ Rails.application.routes.draw do
   # root "posts#index"
 
   # @author Anshuman Ranjan
-  root to: "home#index"
-  get "/users", to: "users#index"
+  #root to: "home#index"
+  #get "/users", to: "users#index"
   #####
+
+   # author Yunfeng Wang
+    root to: "landing#index"
+    get "/home", to: "home#index"
+    get "/landing", to: "landing#index"
 
   # author Yunfeng Wang
   #Root path

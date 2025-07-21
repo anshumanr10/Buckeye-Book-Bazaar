@@ -1,0 +1,12 @@
+<!--Author Yunfeng Wang 07/21/2025-->
+<h1>Welcome to OSU Book Exchange</h1>
+
+<% if user_signed_in? %>
+  <p>Hello, <%= current_user.first_name %>!</p>
+  <%= link_to "Go to Home", home_path %>
+<% else %>
+  <p>Sign up to start buying/selling textbooks.</p>
+  <%= link_to "Sign Up", new_user_registration_path %><br>
+  <%= link_to "Log In", new_user_session_path %>
+<% end %>
+
