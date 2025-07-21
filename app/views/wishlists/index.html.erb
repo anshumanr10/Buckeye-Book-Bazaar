@@ -5,9 +5,21 @@
 	
 	<% @wishlists.each do |wishList| %>
 		<div class = "book">
-			<div>First Child</div>    
-			<div></div>
-			<div></div>
+			<div>Image Goes Here</div>
+			    
+			<div>
+				<p>User: <%= wishList.user %></p>
+				<p>ISBN: <%= wishList.isbn %></p>
+				<p>More Info</p>
+			</div>
+			<div>
+
+				<form class="button_to" method="post" action="/wishlists/<%= wishList.id %>">
+					<input type="hidden" name = "_method" value="delete" />
+					<button type="submit">Destroy</button>
+				</form>
+
+			</div>
 		</div>
 	<% end %>
 </div>

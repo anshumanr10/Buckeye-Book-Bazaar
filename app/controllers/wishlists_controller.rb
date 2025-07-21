@@ -9,6 +9,14 @@ class WishlistsController < ApplicationController
   #Created 7/19 to show the wishlist
   def index
 	@wishlists = Wishlist.all
+	@bookInfos = BookInformation.all  
+  end
+
+  def show
+	@wishlist = Wishlist.find(params[:id])
+	if @wishlist.nil?
+		redirect_to action: :index
+	end
   end
 
   #Created 7/19 to create an entry to the wishlists
@@ -19,6 +27,12 @@ class WishlistsController < ApplicationController
 	else
 		render :new
 	end
+  end
+
+  def destroy
+	#Destroying the correct entry!
+	wishlist = Wishlist.find(params[:id])
+	wishlist.destroy
   end
 
   #Created 7/19 to do parameters
