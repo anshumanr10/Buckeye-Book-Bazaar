@@ -1,4 +1,5 @@
 class User < ApplicationRecord
+  has_many :book_listings, dependent: :destroy # ceate by oliver just make sure everytime user ceater a list, the user information will auto connect to it
   # Include default devise modules. Others available are:
   # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
   devise :database_authenticatable, :registerable,

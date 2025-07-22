@@ -12,6 +12,7 @@ class CreateBookListings < ActiveRecord::Migration[8.0]
       t.string :isbn
       t.decimal :listing_price
       t.string :condition
+      t.string :picture
       t.references :user, null: false, foreign_key: true
 
       t.timestamps

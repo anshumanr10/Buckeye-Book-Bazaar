@@ -2,12 +2,12 @@
 class BookListingsController < ApplicationController
   before_action :set_book_listing, only: %i[ show edit update destroy ]
 
-  # GET /book_listings or /book_listings.json
+  # GET /book_listings
   def index
     @book_listings = BookListing.all
   end
 
-  # GET /book_listings/1 or /book_listings/1.json
+  # GET /book_listings/1
   def show
   end
 
@@ -20,22 +20,18 @@ class BookListingsController < ApplicationController
   def edit
   end
 
-  # POST /book_listings or /book_listings.json
+  # POST /book_listings
   def create
-    @book_listing = BookListing.new(book_listing_params)
+    @book_listing = current_user.book_listings.build(book_listing_params.except(:user_id))
 
-    respond_to do |format|
-      if @book_listing.save
-        format.html { redirect_to @book_listing, notice: "Book listing was successfully created." }
-        format.json { render :show, status: :created, location: @book_listing }
-      else
-        format.html { render :new, status: :unprocessable_entity }
-        format.json { render json: @book_listing.errors, status: :unprocessable_entity }
-      end
+    if @book_listing.save
+      redirect_to @book_listing, notice: "Book listing was successfully listed."
+    else
+      render :new, status: :unprocessable_entity
     end
   end
 
-  # PATCH/PUT /book_listings/1 or /book_listings/1.json
+  # PATCH/PUT /book_listings/1
   def update
     respond_to do |format|
       if @book_listing.update(book_listing_params)
@@ -48,7 +44,7 @@ class BookListingsController < ApplicationController
     end
   end
 
-  # DELETE /book_listings/1 or /book_listings/1.json
+  # DELETE /book_listings/1
   def destroy
     @book_listing.destroy!
 
@@ -66,6 +62,6 @@ class BookListingsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def book_listing_params
-      params.expect(book_listing: [ :isbn, :listing_price, :condition, :user_id ])
+      params.require(:book_listing).permit(:isbn, :listing_price, :condition, :user_id, :picture)
     end
 end

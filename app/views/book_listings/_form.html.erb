@@ -1,7 +1,8 @@
-<%= form_with(model: book_listing) do |form| %>
+<%= form_with(model: book_listing, local: true, html: { multipart: true }) do |form| %>
   <% if book_listing.errors.any? %>
     <div style="color: red">
       <h2><%= pluralize(book_listing.errors.count, "error") %> prohibited this book_listing from being saved:</h2>
+      
 
       <ul>
         <% book_listing.errors.each do |error| %>
@@ -27,8 +28,8 @@
   </div>
 
   <div>
-    <%= form.label :user_id, style: "display: block" %>
-    <%= form.text_field :user_id %>
+    <%= form.label :picture %>
+    <%= form.file_field :picture %>
   </div>
 
   <div>

@@ -1,16 +1,34 @@
-<p style="color: green"><%= notice %></p>
+<% content_for :title, "Book Listings" %>
 
-<% content_for :title, "Book listings" %>
+<h1 class="mb-4">Book Listings</h1>
 
-<h1>Book listings</h1>
+<% @book_listings.each do |book_listing| %>
+  <div class="card mb-3 p-3 shadow-sm" style="border-radius: 15px;">
+    <div class="row g-3 align-items-center">
+      
+      <div class="col-md-2 text-center">
+        <% if book_listing.picture.attached? %>
+          <%= image_tag book_listing.picture, class: "img-fluid rounded", size: "100x100" %>
+        <% else %>
+          <%= image_tag 'placeholder.png', size: "100x100", class: "img-fluid rounded" %>
+        <% end %>
+      </div>
 
-<div id="book_listings">
-  <% @book_listings.each do |book_listing| %>
-    <%= render book_listing %>
-    <p>
-      <%= link_to "Show this book listing", book_listing %>
-    </p>
-  <% end %>
-</div>
+      <div class="col-md-7">
+        <h5><strong>Title:</strong> <%= book_listing.isbn %></h5>
+        <p><strong>Price:</strong> $<%= book_listing.listing_price %></p>
+        <p><strong>Condition:</strong> <%= book_listing.condition %></p>
+        <p><strong>Seller ID:</strong> <%= book_listing.user_id %></p>
+      </div>
 
-<%= link_to "New book listing", new_book_listing_path %>
+      <div class="col-md-3 d-flex flex-column align-items-end gap-2">
+        <%= link_to "Buy", "#", class: "btn btn-success w-100" %>
+        <%= link_to "Add to Wishlist", "#", class: "btn btn-outline-primary w-100" %>
+        <%= link_to "Details", book_listing_path(book_listing), class: "btn btn-secondary w-100" %>
+      </div>
+
+    </div>
+  </div>
+<% end %>
+
+<%= link_to "New book listing", new_book_listing_path, class: "btn btn-primary mt-4" %>

@@ -3,8 +3,18 @@
 <%= render @book_listing %>
 
 <div>
-  <%= link_to "Edit this book listing", edit_book_listing_path(@book_listing) %> |
-  <%= link_to "Back to book listings", book_listings_path %>
+  <h1>Book Detail</h1>
 
-  <%= button_to "Destroy this book listing", @book_listing, method: :delete %>
+  <p><strong>ISBN:</strong> <%= @book_listing.isbn %></p>
+  <p><strong>Condition:</strong> <%= @book_listing.condition %></p>
+  <p><strong>Price:</strong> $<%= @book_listing.listing_price %></p>
+
+  <% if @book_listing.picture.attached? %>
+    <p><strong>Picture:</strong></p>
+    <%= image_tag @book_listing.picture, style: "max-width: 300px; height: auto;" %>
+  <% else %>
+    <p><em>No picture uploaded.</em></p>
+  <% end %>
+
 </div>
+
