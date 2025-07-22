@@ -34,6 +34,6 @@ class BookPurchasesController < ApplicationController
 
   private
   def book_purchase_params
-	params.require(:book_purchase).permit(:listingid, :pickupLocation, :buyer )
+	params.require(:book_purchase).permit(:price, :book_id, :pickupLocation, :buyer_id, :seller_id )
   end
 end

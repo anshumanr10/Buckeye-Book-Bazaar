@@ -1,9 +1,12 @@
 <div>
 	<% @book_purchases.each do |bookpurchase| %>
 			<div>
-				<p>ListingID: <%= bookpurchase.listingid %></p>
 				<p>PickupLocation: <%= bookpurchase.pickupLocation  %></p>
-				<p>Buyer: <%= bookpurchase.buyer %></p>
+				<p>Buyer: <%= bookpurchase.buyer_id %></p>
+				<p>Seller: <%= bookpurchase.seller_id %></p>
+				<p>Price: <%= bookpurchase.price %></p>
+				<p>Book: <%= bookpurchase.book_id %></p>
+				<p>Transaction Date: <%= bookpurchase.created_at %></p>
 			</div>
 	<% end %>
 </div>

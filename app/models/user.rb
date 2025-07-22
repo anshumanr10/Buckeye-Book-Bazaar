@@ -5,6 +5,11 @@ class User < ApplicationRecord
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable
 
+  # @author Sam Cubberly
+  # Creating a relationship with book purchases 
+  has_many :book_purchases, inverse_of: "seller"
+  has_many :book_purchases, inverse_of: "buyer"
+
   # @author Anshuman Ranjan
   # Ensures first_name, last_name, and email are filled.
   # Ensures email is unique in the model
