@@ -3,6 +3,7 @@
 
 class BookPurchasesController < ApplicationController
   def new
+	@book_purchase = BookPurchase.new
   end
 
   #Variables so I can show the purchase
@@ -10,4 +11,29 @@ class BookPurchasesController < ApplicationController
 	@book_purchases = BookPurchase.all
   end
 
+  def show
+	@book_purchase = BookPurchase.find(params[:id])
+	if @book_purchase.nil?
+		redirect_to action: :index
+	end
+  end
+
+  def create
+	@book_purchase = BookPurchase.new(book_purchase_params)
+	if @book_purchase.save
+		redirect_to @book_purchase, notice: "Success!"
+	else
+		render :new
+	end
+  end
+
+  def destroy
+	book_purchase = BookPurchase.find(params[:id])
+	book_purchase.destroy
+  end
+
+  private
+  def book_purchase_params
+	params.require(:book_purchase).permit(:listingid, :pickupLocation, :buyer )
+  end
 end

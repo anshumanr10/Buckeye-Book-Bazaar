@@ -1,2 +1,17 @@
-<h1>BookPurchases#new</h1>
-<p>Find me in app/views/book_purchases/new.html.erb</p>
+<h1>This is the page for new</h1>
+
+<%= form_with model: @book_purchase do |form| %>
+	<div>
+		<%= form.label :listingid %>
+		<%= form.text_field :listingid %>
+	</div>
+	<div>
+		<%= form.label :pickupLocation %>
+		<%= form.text_field :pickupLocation %>
+	</div>
+	<div>
+                <%= form.label :buyer %>
+                <%= form.text_field :buyer %>
+        </div>
+	<%= form.submit %>
+<% end %>

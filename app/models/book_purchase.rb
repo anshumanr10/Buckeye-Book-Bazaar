@@ -5,7 +5,7 @@
 =end
 
 class BookPurchase < ApplicationRecord
-	belongs_to :book_listing
+	#belongs_to :book_listing
 
 	#Added the validations to it
 	validates :listingid, presence: true, uniqueness: true

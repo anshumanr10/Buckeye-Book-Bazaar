@@ -1,2 +1,9 @@
-<!-- book purchases index page -->
-<p>Hello! This is the index.html.erb for book purchases</p>
+<div>
+	<% @book_purchases.each do |bookpurchase| %>
+			<div>
+				<p>ListingID: <%= bookpurchase.listingid %></p>
+				<p>PickupLocation: <%= bookpurchase.pickupLocation  %></p>
+				<p>Buyer: <%= bookpurchase.buyer %></p>
+			</div>
+	<% end %>
+</div>
