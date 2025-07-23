@@ -24,7 +24,11 @@ class BookInformationController < ApplicationController
   def create
     @book = BookInformation.new(book_params)
     if @book.save
-      redirect_to @book, notice: "Book was successfully created."
+
+      # Edit by Oliver, Jump to the new page of the BookListing with the ISBN parameter attached
+      # Before was -->
+      # redirect_to @book, notice: "Book was successfully created."
+      redirect_to new_book_listing_path(isbn: @book.isbn), notice: "Book created! Now add a listing."
     else
       render "book_information_listing/new", status: :unprocessable_entity
     end

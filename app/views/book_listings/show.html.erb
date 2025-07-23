@@ -1,7 +1,5 @@
 <p style="color: green"><%= notice %></p>
 
-<%= render @book_listing %>
-
 <div>
   <h1>Book Detail</h1>
 
@@ -11,10 +9,24 @@
 
   <% if @book_listing.picture.attached? %>
     <p><strong>Picture:</strong></p>
-    <%= image_tag @book_listing.picture, style: "max-width: 300px; height: auto;" %>
+    <%= image_tag @book_listing.picture.variant(resize_to_limit: [300, 300]), style: "max-width: 300px;" %>
   <% else %>
     <p><em>No picture uploaded.</em></p>
   <% end %>
 
-</div>
+  <hr>
 
+  <h3>Seller Information</h3>
+  <p><strong>Name:</strong> <%= @book_listing.user.first_name %> <%= @book_listing.user.last_name %></p>
+  <p><strong>Email:</strong> <%= @book_listing.user.email %></p>
+  <p><strong>Phone:</strong> <%= @book_listing.user.phone || "N/A" %></p>
+
+  <hr>
+
+  <p>Please contact the seller directly to arrange pickup and payment.</p>
+
+  <%= link_to "Back to All Listings", book_listings_path, class: "btn btn-success" %>
+  <%= link_to "Back to Book information", book_information_index_path, class: "btn btn-success" %>
+  <%= link_to "Transaction Complete", "#", class: "btn btn-success" %>
+  
+</div>

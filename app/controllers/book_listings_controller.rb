@@ -14,6 +14,7 @@ class BookListingsController < ApplicationController
   # GET /book_listings/new
   def new
     @book_listing = BookListing.new
+    @book_listing.isbn = params[:isbn] if params[:isbn].present?
   end
 
   # GET /book_listings/1/edit

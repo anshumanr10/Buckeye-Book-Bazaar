@@ -22,13 +22,17 @@
       </div>
 
       <div class="col-md-3 d-flex flex-column align-items-end gap-2">
-        <%= link_to "Buy", "#", class: "btn btn-success w-100" %>
+
+        <%= link_to "Buy", book_listing_path(book_listing), class: "btn btn-success w-100" %>
+
+      <!-- For Sam to edit -->
         <%= link_to "Add to Wishlist", "#", class: "btn btn-outline-primary w-100" %>
-        <%= link_to "Details", book_listing_path(book_listing), class: "btn btn-secondary w-100" %>
+
       </div>
+
 
     </div>
   </div>
 <% end %>
 
-<%= link_to "New book listing", new_book_listing_path, class: "btn btn-primary mt-4" %>
+
