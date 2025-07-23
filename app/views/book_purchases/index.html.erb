@@ -5,8 +5,12 @@
 				<p>Buyer: <%= bookpurchase.buyer_id %></p>
 				<p>Seller: <%= bookpurchase.seller_id %></p>
 				<p>Price: <%= bookpurchase.price %></p>
-				<p>Book: <%= bookpurchase.book_id %></p>
+				<p>Book: <%= bookpurchase.book_information_id %></p>
 				<p>Transaction Date: <%= bookpurchase.created_at %></p>
+				<form class="button_to" method="post" action="/book_purchases/<%= bookpurchase.id %>">
+					<input type="hidden" name = "_method" value="delete" />
+					<button type="submit">Destroy</button>
+				</form>
 			</div>
 	<% end %>
 </div>
