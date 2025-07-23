@@ -5,16 +5,19 @@ class BookInformationController < ApplicationController
   # Display all book records
   def index
     @books = BookInformation.all
+    render "book_information_listing/index"
   end
 
   # display book details
   def show
     @book = BookInformation.find(params[:id])
+    render "book_information_listing/show"
   end
 
   # Render form to create new book
   def new
     @book = BookInformation.new
+    render "book_information_listing/new_information"
   end
 
   # commit new book record
@@ -23,13 +26,14 @@ class BookInformationController < ApplicationController
     if @book.save
       redirect_to @book, notice: "Book was successfully created."
     else
-      render :new, status: :unprocessable_entity
+      render "book_information_listing/new", status: :unprocessable_entity
     end
   end
 
   # Render form to edit book
   def edit
     @book = BookInformation.find(params[:id])
+    render "book_information_listing/edit"
   end
 
   # update book information
@@ -38,7 +42,7 @@ class BookInformationController < ApplicationController
     if @book.update(book_params)
       redirect_to @book, notice: "Book was successfully updated."
     else
-      render :edit, status: :unprocessable_entity
+      render "book_information_listing/edit", status: :unprocessable_entity
     end
   end
 
