@@ -4,7 +4,7 @@
 <%= form_with model: @wishlist do |form| %>
 	<div>
 		<%= form.label :user_id %>
-		<%= form.number_field :user_id %>
+		<%= form.number_field :user_id, value: current_user.id %>
 	</div>
 	<div>
 		<%= form.label :book_information_id %>

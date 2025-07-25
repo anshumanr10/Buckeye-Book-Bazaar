@@ -51,5 +51,5 @@ Rails.application.routes.draw do
   resources :book_purchases
   resources :wishlists
   	get "wishlist_user", to: "wishlists#user"
-
+	#get "wishlist/new/:book_information_id", to: "wishlists#new", as: "new_wishlist_book"
 end

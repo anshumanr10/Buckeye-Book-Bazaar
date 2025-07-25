@@ -1,15 +1,18 @@
+<h1>My Wishlist: </h1>
+
 <div class = "wishlist">
 
-        <p><%#= current_user.id %> </p> 
         <% @wishlists.each do |wishList| %>
-                <%# if wishList.user_id == current_user.id %>
                         <div class = "book">
                                 <div>Image Goes Here</div>
 
                                 <div>
                                         <p>User: <%= wishList.user_id %></p>
-                                        <p>ISBN: <%= wishList.book_information_id %></p>
-                                        <p>More Info</p>
+                                        <p>ISBN: <%= wishList.book_information.isbn %></p>
+					<p>Title: <%= wishList.book_information.title %></p>
+					<p>Author: <%= wishList.book_information.author %></p>
+					<p>Genre: <%= wishList.book_information.genre %></p>
+					<p>Description: <%= wishList.book_information.description %></p>
                                 </div>
                                 <div>
 
@@ -21,5 +24,4 @@
                                 </div>
                         </div>
                 <% end %>
-        <%# end %>
 </div>

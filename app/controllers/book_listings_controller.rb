@@ -80,6 +80,6 @@ class BookListingsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def book_listing_params
-      params.require(:book_listing).permit(:isbn, :listing_price, :condition, :user_id, :picture)
+      params.require(:book_listing).permit(:isbn, :listing_price, :condition, :user_id, :picture, :book_information_id)
     end
 end

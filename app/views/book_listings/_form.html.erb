@@ -12,6 +12,14 @@
     </div>
   <% end %>
 
+
+  <!-- Sam's Contribution (just the book_information_id -->
+  <div>
+	<%= form.label :book_information_id, style: "display: block" %>
+        <%= form.number_field :book_information_id %>
+  </div>
+  <!-- End Sam's Contributions -->
+
   <div>
     <%= form.label :isbn, style: "display: block" %>
     <%= form.text_field :isbn %>
