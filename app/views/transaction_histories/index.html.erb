@@ -1,0 +1,60 @@
+<% content_for :title, "Transaction History" %>
+
+<h1 class="mb-4">Transaction History</h1>
+
+<!-- SOLD BOOKS -->
+<h2 class="mb-3">Sold Books</h2>
+<% @sold_books.each do |transaction| %>
+  <div class="card mb-3 p-3 shadow-sm" style="border-radius: 15px;">
+    <div class="row g-3 align-items-center">
+
+      <div class="col-md-2 text-center">
+        <% if transaction.picture.attached? %>
+          <%= image_tag transaction.picture, class: "img-fluid rounded", size: "100x100" %>
+        <% end %>
+      </div>
+
+      <div class="col-md-7">
+        <p><strong>ISBN:</strong> <%= transaction.isbn %></p>
+        <p><strong>Price:</strong> $<%= transaction.listing_price %></p>
+        <p><strong>Condition:</strong> <%= transaction.condition %></p>
+      </div>
+
+      <div class="col-md-3 text-end">
+        <p><strong>Seller ID:</strong> <%= transaction.user_id %></p>
+        <p><strong>Buyer ID:</strong> <%= transaction.buyer_id %></p>
+      </div>
+
+    </div>
+  </div>
+<% end %>
+
+<!-- BOUGHT BOOKS -->
+<h2 class="mb-3 mt-5">Bought Books</h2>
+<% @bought_books.each do |transaction| %>
+  <div class="card mb-3 p-3 shadow-sm" style="border-radius: 15px;">
+    <div class="row g-3 align-items-center">
+
+      <div class="col-md-2 text-center">
+        <% if transaction.picture.attached? %>
+          <%= image_tag transaction.picture, class: "img-fluid rounded", size: "100x100" %>
+        <% end %>
+      </div>
+
+      <div class="col-md-7">
+        <p><strong>ISBN:</strong> <%= transaction.isbn %></p>
+        <p><strong>Price:</strong> $<%= transaction.listing_price %></p>
+        <p><strong>Condition:</strong> <%= transaction.condition %></p>
+      </div>
+
+      <div class="col-md-3 text-end">
+        <p><strong>Seller ID:</strong> <%= transaction.user_id %></p>
+        <p><strong>Buyer ID:</strong> <%= transaction.buyer_id %></p>
+      </div>
+
+    </div>
+  </div>
+
+<%= link_to "Back to All Listings", book_listings_path, class: "btn btn-success" %>
+
+<% end %>

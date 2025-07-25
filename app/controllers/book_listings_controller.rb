@@ -47,13 +47,30 @@ class BookListingsController < ApplicationController
 
   # DELETE /book_listings/1
   def destroy
-    @book_listing.destroy!
-
-    respond_to do |format|
-      format.html { redirect_to book_listings_path, status: :see_other, notice: "Book listing was successfully destroyed." }
-      format.json { head :no_content }
-    end
+    @book_listing = BookListing.find(params[:id])
+    @book_listing.destroy
+    redirect_to book_listings_path, notice: "Delete success"
   end
+
+  def complete_transaction
+    book = BookListing.find(params[:id])
+
+    transaction = TransactionHistory.new(
+      isbn: book.isbn,
+      listing_price: book.listing_price,
+      condition: book.condition,
+      user_id: book.user_id,
+      buyer_id: current_user.id
+    )
+
+    transaction.picture.attach(book.picture.blob) if book.picture.attached?
+
+    transaction.save!
+    book.destroy
+
+    redirect_to transaction_histories_path, notice: "Transaction completed!"
+  end
+
 
   private
     # Use callbacks to share common setup or constraints between actions.
