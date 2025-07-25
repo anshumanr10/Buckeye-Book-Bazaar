@@ -35,7 +35,9 @@
     <% end %>
   <% else %>
     <!-- if buyer in this page -->
-    <%= button_to "Buy it!", complete_transaction_path(@book_listing), method: :post, class: "btn btn-success" %>
+    <%= form_with url: complete_transaction_book_listing_path(@book_listing), method: :post, local: true do %>
+      <%= submit_tag "Buy it!", class: "btn btn-success" %>
+    <% end %>
   <% end %>
 
 </div>

@@ -1,3 +1,0 @@
-<% if current_user != @book_listing.user %>
-  <%= button_to "Transaction Complete", complete_transaction_path(@book_listing), method: :post, class: "btn btn-success" %>
-<% end %>

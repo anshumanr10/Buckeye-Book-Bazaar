@@ -1,16 +1,35 @@
-<div>
-	<% @book_purchases.each do |bookpurchase| %>
-			<div>
-				<p>PickupLocation: <%= bookpurchase.pickupLocation  %></p>
-				<p>Buyer: <%= bookpurchase.buyer_id %></p>
-				<p>Seller: <%= bookpurchase.seller_id %></p>
-				<p>Price: <%= bookpurchase.price %></p>
-				<p>Book: <%= bookpurchase.book_information_id %></p>
-				<p>Transaction Date: <%= bookpurchase.created_at %></p>
-				<form class="button_to" method="post" action="/book_purchases/<%= bookpurchase.id %>">
-					<input type="hidden" name = "_method" value="delete" />
-					<button type="submit">Destroy</button>
-				</form>
-			</div>
-	<% end %>
-</div>
+<h2 class="mb-3">Sold Books</h2>
+<% @sold_books.each do |bookpurchase| %>
+  <div class="card mb-3 p-3 shadow-sm" style="border-radius: 15px;">
+    <p><strong>Pickup Location:</strong> <%= bookpurchase.pickupLocation %></p>
+    <p><strong>Buyer:</strong> <%= User.find(bookpurchase.buyer_id).email rescue "N/A" %></p>
+    <p><strong>Price:</strong> $<%= bookpurchase.price %></p>
+    <p><strong>Book ID:</strong> <%= bookpurchase.book_information_id %></p>
+    <p><strong>Transaction Date:</strong> <%= bookpurchase.created_at.strftime("%Y-%m-%d %H:%M") %></p>
+
+    <form class="button_to" method="post" action="/book_purchases/<%= bookpurchase.id %>">
+      <input type="hidden" name="_method" value="delete" />
+      <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
+      <button type="submit" class="btn btn-outline-danger">Destroy</button>
+    </form>
+  </div>
+<% end %>
+
+<hr>
+
+<h2 class="mb-3 mt-5">Bought Books</h2>
+<% @bought_books.each do |bookpurchase| %>
+  <div class="card mb-3 p-3 shadow-sm" style="border-radius: 15px;">
+    <p><strong>Pickup Location:</strong> <%= bookpurchase.pickupLocation %></p>
+    <p><strong>Seller:</strong> <%= User.find(bookpurchase.seller_id).email rescue "N/A" %></p>
+    <p><strong>Price:</strong> $<%= bookpurchase.price %></p>
+    <p><strong>Book ID:</strong> <%= bookpurchase.book_information_id %></p>
+    <p><strong>Transaction Date:</strong> <%= bookpurchase.created_at.strftime("%Y-%m-%d %H:%M") %></p>
+
+    <form class="button_to" method="post" action="/book_purchases/<%= bookpurchase.id %>">
+      <input type="hidden" name="_method" value="delete" />
+      <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
+      <button type="submit" class="btn btn-outline-danger">Destroy</button>
+    </form>
+  </div>
+<% end %>

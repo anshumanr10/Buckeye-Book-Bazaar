@@ -54,22 +54,26 @@ class BookListingsController < ApplicationController
 
   def complete_transaction
     book = BookListing.find(params[:id])
+    book_info = BookInformation.find_by(isbn: book.isbn)
 
-    transaction = TransactionHistory.new(
+    if book_info.nil?
+      redirect_to book_listings_path, alert: "Book information not found. Please make sure it exists."
+      return
+    end
+
+    BookPurchase.create!(
+      pickupLocation: "Contact seller directly",
+      buyer_id: current_user.id,
+      seller_id: book.user_id,
+      price: book.listing_price,
       isbn: book.isbn,
-      listing_price: book.listing_price,
-      condition: book.condition,
-      user_id: book.user_id,
-      buyer_id: current_user.id
+      book_information_id: book_info.id
     )
 
-    transaction.picture.attach(book.picture.blob) if book.picture.attached?
-
-    transaction.save!
     book.destroy
-
-    redirect_to transaction_histories_path, notice: "Transaction completed!"
+    redirect_to book_purchases_path, notice: "Transaction completed!"
   end
+
 
 
   private
