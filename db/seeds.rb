@@ -7,3 +7,14 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+
+# @author Yunfeng Wang 07/24/2025
+# keep for guest entry.
+User.create!(
+  email: "guest@osu.edu",
+  password: "guestpassword",
+  password_confirmation: "guestpassword",
+  first_name: "Guest",
+  last_name: "User"
+)
+

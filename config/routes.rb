@@ -27,6 +27,8 @@ Rails.application.routes.draw do
     root to: "landing#index"
     get "/home", to: "home#index"
     get "/landing", to: "landing#index"
+    post 'guest_sign_in', to: 'guest_sessions#guest_sign_in'
+
 
   # author Yunfeng Wang
   #Root path

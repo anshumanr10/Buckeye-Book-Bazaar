@@ -19,7 +19,8 @@ class ApplicationController < ActionController::Base
   # end of contributions Anshuman Ranjan #
 
   # Author Yunfeng Wang
-  # After register at landing page, automatically logout and jump back to landing page
+  # After register at landing page, 
+  # automatically logout and jump back to landing page
   # user need to log in after signing up
   def after_sign_up_path_for(resource)
     sign_out(resource) 
@@ -30,6 +31,13 @@ class ApplicationController < ActionController::Base
   def after_sign_in_path_for(resource)
     home_index_path
   end
+
+  # guest sessions mode
+  def guest_user?
+    current_user&.email == "guest@osu.edu"
+  end
+  helper_method :guest_user?
+
   # end of Yunfeng Wang's work
 
 end

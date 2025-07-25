@@ -7,6 +7,9 @@
 <% else %>
   <p>Sign up to start buying/selling textbooks.</p>
   <%= link_to "Sign Up", new_user_registration_path %><br>
-  <%= link_to "Log In", new_user_session_path %>
+  <%= link_to "Log In", new_user_session_path %><br><br>
+
+  <!-- Guest Entry Button -->
+  <%= button_to "Enter as Guest", guest_sign_in_path, method: :post %>
 <% end %>
 

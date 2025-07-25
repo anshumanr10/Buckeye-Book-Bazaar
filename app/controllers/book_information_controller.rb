@@ -2,6 +2,17 @@
 # app/controllers/book_informations_controller.rb
 
 class BookInformationController < ApplicationController
+
+  before_action :prevent_guest_modification, only: [:new, :create, :edit, :update, :destroy]
+
+  private
+
+  def prevent_guest_modification
+    if guest_user?
+      redirect_to home_path, alert: "Guest users cannot modify content."
+    end
+  end
+
   # Display all book records
   def index
     @books = BookInformation.all
