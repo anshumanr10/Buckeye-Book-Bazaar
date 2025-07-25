@@ -1,5 +1,6 @@
 #Created by Sam cubberly 7/19/2025
 #Intention of showing all books that have been purchased
+#Edited by Oliver Shen 7/25/2025
 
 class BookPurchasesController < ApplicationController
   def new
@@ -7,9 +8,11 @@ class BookPurchasesController < ApplicationController
   end
 
   #Variables so I can show the purchase
-  def index
-	@book_purchases = BookPurchase.all
-  end
+	#Edited by Oliver Shen 7/25/2025
+	def index
+		@sold_books = BookPurchase.where(seller_id: current_user.id)
+		@bought_books = BookPurchase.where(buyer_id: current_user.id)
+	end
 
   def show
 	@book_purchase = BookPurchase.find(params[:id])
