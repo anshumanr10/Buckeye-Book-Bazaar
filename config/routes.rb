@@ -44,5 +44,6 @@ Rails.application.routes.draw do
   # Author Sam Cubberly
   resources :book_purchases
   resources :wishlists
+  	get "wishlist_user", to: "wishlists#user"
 
 end

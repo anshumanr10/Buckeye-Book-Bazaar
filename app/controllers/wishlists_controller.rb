@@ -12,6 +12,12 @@ class WishlistsController < ApplicationController
 	@bookInfos = BookInformation.all  
   end
 
+  def user
+	@wishlists = Wishlist.all.reduce [] do | acc , wish | 
+		acc << wish if wish.user_id == current_user.id 
+  	end
+  end
+
   def show
 	@wishlist = Wishlist.find(params[:id])
 	if @wishlist.nil?
@@ -39,6 +45,6 @@ class WishlistsController < ApplicationController
   # Good Source https://guides.rubyonrails.org/form_helpers.html
   private
   def wishlist_params
-	params.require(:wishlist).permit(:user, :isbn)
+	params.require(:wishlist).permit(:user_id, :book_information_id)
   end
 end

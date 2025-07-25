@@ -1,0 +1,25 @@
+<div class = "wishlist">
+
+        <p><%#= current_user.id %> </p> 
+        <% @wishlists.each do |wishList| %>
+                <%# if wishList.user_id == current_user.id %>
+                        <div class = "book">
+                                <div>Image Goes Here</div>
+
+                                <div>
+                                        <p>User: <%= wishList.user_id %></p>
+                                        <p>ISBN: <%= wishList.book_information_id %></p>
+                                        <p>More Info</p>
+                                </div>
+                                <div>
+
+                                        <form class="button_to" method="post" action="/wishlists/<%= wishList.id %>">
+                                                <input type="hidden" name = "_method" value="delete" />
+                                                <button type="submit">Destroy</button>
+                                        </form>
+
+                                </div>
+                        </div>
+                <% end %>
+        <%# end %>
+</div>

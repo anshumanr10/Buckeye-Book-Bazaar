@@ -9,6 +9,7 @@ class User < ApplicationRecord
   # Creating a relationship with book purchases 
   has_many :book_purchases, inverse_of: "seller"
   has_many :book_purchases, inverse_of: "buyer"
+  has_many :wishlists
 
   # @author Anshuman Ranjan
   # Ensures first_name, last_name, and email are filled.

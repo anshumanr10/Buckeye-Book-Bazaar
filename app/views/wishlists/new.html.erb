@@ -1,13 +1,14 @@
 <p>Enter Into the Wishlist</p>
 
+
 <%= form_with model: @wishlist do |form| %>
 	<div>
-		<%= form.label :user %>
-		<%= form.text_field :user %>
+		<%= form.label :user_id %>
+		<%= form.number_field :user_id %>
 	</div>
 	<div>
-		<%= form.label :isbn %>
-		<%= form.text_field :isbn %>
+		<%= form.label :book_information_id %>
+		<%= form.number_field :book_information_id %>
 	</div>
 	<%= form.submit %>
 <% end %>
