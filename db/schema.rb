@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_07_23_023346) do
+ActiveRecord::Schema[8.0].define(version: 2025_07_25_180214) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -71,6 +71,19 @@ ActiveRecord::Schema[8.0].define(version: 2025_07_23_023346) do
     t.integer "book_information_id"
   end
 
+  create_table "transaction_histories", force: :cascade do |t|
+    t.string "isbn"
+    t.decimal "listing_price"
+    t.string "condition"
+    t.string "picture"
+    t.integer "user_id", null: false
+    t.integer "buyer_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["buyer_id"], name: "index_transaction_histories_on_buyer_id"
+    t.index ["user_id"], name: "index_transaction_histories_on_user_id"
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "email", default: "", null: false
     t.string "encrypted_password", default: "", null: false
@@ -98,4 +111,6 @@ ActiveRecord::Schema[8.0].define(version: 2025_07_23_023346) do
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "book_listings", "users"
+  add_foreign_key "transaction_histories", "users"
+  add_foreign_key "transaction_histories", "users", column: "buyer_id"
 end

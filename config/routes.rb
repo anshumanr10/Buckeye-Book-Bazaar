@@ -40,6 +40,12 @@ Rails.application.routes.draw do
   # @author Oliver Shen 7/19/2025
   # Book Listings route
   resources :book_listings
+  resources :transaction_histories, only: [:index, :show]
+  post "book_listings/:id/complete", to: "book_listings#complete_transaction", as: "complete_transaction"
+  resources :book_listings do
+    post 'complete_transaction', on: :member
+  end
+
 
   # Author Sam Cubberly
   resources :book_purchases
