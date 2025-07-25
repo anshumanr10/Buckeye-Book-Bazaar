@@ -3,15 +3,15 @@
 
 class BookInformationController < ApplicationController
 
-  before_action :prevent_guest_modification, only: [:new, :create, :edit, :update, :destroy]
+  #before_action :prevent_guest_modification, only: [:new, :create, :edit, :update, :destroy]
 
-  private
+  #private
 
-  def prevent_guest_modification
-    if guest_user?
-      redirect_to home_path, alert: "Guest users cannot modify content."
-    end
-  end
+  #def prevent_guest_modification
+  #  if guest_user?
+  #    redirect_to home_path, alert: "Guest users cannot modify content."
+  #  end
+  #end
 
   # Display all book records
   def index

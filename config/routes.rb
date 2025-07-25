@@ -34,7 +34,7 @@ Rails.application.routes.draw do
   #Root path
   #root 'book_information#index'
   # Book info routes
-  resources :book_information
+  resources :book_information, controller: 'book_information', as: 'book_information'
   get "books", to: "book_information#index", as: "books_home"
   
   # @author Oliver Shen 7/19/2025
