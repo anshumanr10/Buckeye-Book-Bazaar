@@ -10,7 +10,7 @@
 # Validations and additional business logic can be added as needed.
 class BookListing < ApplicationRecord
   belongs_to :user
-  belongs_to :book_information
+  belongs_to :book_information, optional: true
 
   has_one_attached :picture
   validates :user, presence: true

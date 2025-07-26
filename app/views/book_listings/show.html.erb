@@ -16,6 +16,20 @@
 
   <hr>
 
+  <% if @book_info %>
+    <h3>Book Information</h3>
+    <p><strong>Title:</strong> <%= @book_info.title %></p>
+    <p><strong>Author:</strong> <%= @book_info.author %></p>
+    <p><strong>Genre:</strong> <%= @book_info.genre %></p>
+    <p><strong>Description:</strong> <%= @book_info.description %></p>
+    <p><strong>Keywords:</strong> <%= @book_info.keywords %></p>
+    <p><strong>Categories:</strong> <%= @book_info.categories %></p>
+  <% else %>
+    <p style="color: red;">No matching book information found for this ISBN.</p>
+  <% end %>
+
+  <hr>
+
   <h3>Seller Information</h3>
   <p><strong>Name:</strong> <%= @book_listing.user.first_name %> <%= @book_listing.user.last_name %></p>
   <p><strong>Email:</strong> <%= @book_listing.user.email %></p>

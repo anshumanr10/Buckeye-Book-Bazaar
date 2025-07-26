@@ -9,6 +9,8 @@ class BookListingsController < ApplicationController
 
   # GET /book_listings/1
   def show
+    @book_listing = BookListing.find(params[:id])
+    @book_info = BookInformation.find_by(isbn: @book_listing.isbn)
   end
 
   # GET /book_listings/new
@@ -23,10 +25,16 @@ class BookListingsController < ApplicationController
 
   # POST /book_listings
   def create
-    @book_listing = current_user.book_listings.build(book_listing_params.except(:user_id))
+    @book_listing = BookListing.new(book_listing_params)
+    @book_listing.user_id = current_user.id
 
     if @book_listing.save
-      redirect_to @book_listing, notice: "Book listing was successfully listed."
+      if BookInformation.exists?(isbn: @book_listing.isbn)
+        redirect_to @book_listing, notice: "Listing created successfully!"
+      else
+        redirect_to new_book_information_path(listing_id: @book_listing.id, isbn: @book_listing.isbn),
+                    alert: "Listing created, but book information is missing. Please fill it out."
+      end
     else
       render :new, status: :unprocessable_entity
     end

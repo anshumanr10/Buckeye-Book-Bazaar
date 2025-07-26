@@ -2,9 +2,10 @@
 <h1 class="mb-4">Add New Book</h1>
 
 <%= form_with(model: @book, url: book_information_index_path, local: true) do |form| %>
+  <%= hidden_field_tag :listing_id, params[:listing_id] %>
   <div class="mb-3">
     <%= form.label :isbn, class: "form-label" %>
-    <%= form.text_field :isbn, class: "form-control" %>
+    <%= form.text_field :isbn, class: "form-control", value: params[:isbn] %>
   </div>
 
   <div class="mb-3">
