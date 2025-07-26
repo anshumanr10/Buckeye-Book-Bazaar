@@ -70,6 +70,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_07_25_230836) do
     t.integer "buyer_id"
     t.integer "price"
     t.integer "book_information_id"
+    t.string "isbn"
   end
 
   create_table "transaction_histories", force: :cascade do |t|
