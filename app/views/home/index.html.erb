@@ -1,7 +1,18 @@
-<h1>Home#index</h1>
-<p>Find me in app/views/home/index.html.erb</p>
 
-<!-- @author Anshuman Ranjan -->
+<div class="d-flex flex-column justify-content-center align-items-center h-100">
+  <!-- Insert the project logo to the homepage -->
+  <%= image_tag "logo.png", alt: "Buckeye Book Bazaar Logo", class: "mb-4", style: "max-width: 600px;" %>
+
+  <!-- Search Bar for Book Listings -->
+  <%= form_with url: search_book_listings_path, method: :get, local: true, class: "w-50" do %>
+    <div class="input-group">
+      <%= text_field_tag :query, params[:query], placeholder: "Search for books by title, author, or ISBN", class: "form-control" %>
+      <button class="btn btn-danger" type="submit">Search</button>
+    </div>
+  <% end %>
+</div>
+
+<!-- @author Anshuman Ranjan --
 <p> Welcome to the Buckeye Book Bazaar! </p>
 <p> Anshuman's Notes: Go to http://127.0.0.1:3000/users/sign_up to add a user to the Users model/<model></p>
 <p> Anshuman's Notes: Go to http://127.0.0.1:3000/users/sign_in to access a user to the Users model/<model></p>
@@ -9,7 +20,7 @@
 <p> In the next push, i will adde more fields to the model so that we can get more user data (Full name, phone number, etc)
 <p> The above was creates using Devise </p>
 
-<!-- Testing code by Oliver -->
+<!-- Testing code by Oliver --
 <p> Testing Listing page </p>
 <p>
   <%= link_to "View All Book Listings", book_listings_path, class: "btn btn-primary" %>
@@ -28,4 +39,3 @@
 <p> Signout button for testing: </p>
 <%= link_to "Log Out", destroy_user_session_path, method: :delete %>
 <!----------------------------->
-

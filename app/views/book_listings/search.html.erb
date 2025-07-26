@@ -1,0 +1,20 @@
+<!-- @author Anshuman Ranjan -->
+<!-- @created 7/25/25 -->
+<!-- Search results view for any attempt to find a book in the book_listings table -->
+
+<h2>Search results for "<%= @query %>"</h2>
+
+<% if @book_listings.any? %>
+  <ul class="list-group">
+    <% @book_listings.each do |book| %>
+      <li class="list-group-item">
+        <strong><%= book.title %></strong> by <%= book.author %><br>
+        ISBN: <%= book.isbn %><br>
+        Price: $<%= book.price %><br>
+        <%= link_to "View", book_listing_path(book), class: "btn btn-sm btn-primary mt-1" %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>No matching books found.</p>
+<% end %>

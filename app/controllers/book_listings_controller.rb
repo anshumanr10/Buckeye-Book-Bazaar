@@ -74,6 +74,18 @@ class BookListingsController < ApplicationController
     redirect_to book_purchases_path, notice: "Transaction completed!"
   end
 
+  # @author Anshuman Ranjan 7/25
+  # method to search for book listings (home#index search bar)
+  # used join operator to search in book information table
+  def search
+  @query = params[:query]
+
+  @book_listings = BookListing.joins(:book_information).where(
+    "book_informations.title LIKE :q OR book_informations.author LIKE :q OR book_informations.isbn LIKE :q",
+    q: "%#{@query}%"
+  )
+  end
+  # end of contributions Anshuman Ranjan
 
 
   private

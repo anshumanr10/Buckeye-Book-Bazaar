@@ -3,7 +3,10 @@ class ApplicationController < ActionController::Base
   allow_browser versions: :modern
 
   # @author Anshuman Ranjan
+  # Overrides devise's default controller parameters to include more user data for users table
   before_action :configure_permitted_parameters, if: :devise_controller?
+  # Requires the user to have an active session before accessing ANY part of the site
+  before_action :authenticate_user!
 
   # protected method that registers custom fields in the USER model for the Devise controller to use.
   # When devise inherits from ApplicationController class, it will call this function to know that these USER fields are safe to access
@@ -19,12 +22,12 @@ class ApplicationController < ActionController::Base
   # end of contributions Anshuman Ranjan #
 
   # Author Yunfeng Wang
-  # After register at landing page, 
+  # After register at landing page,
   # automatically logout and jump back to landing page
   # user need to log in after signing up
   def after_sign_up_path_for(resource)
-    sign_out(resource) 
-    landing_index_path 
+    sign_out(resource)
+    landing_index_path
   end
 
   # after log in successfully, go to homepage.
@@ -39,5 +42,4 @@ class ApplicationController < ActionController::Base
   helper_method :guest_user?
 
   # end of Yunfeng Wang's work
-
 end

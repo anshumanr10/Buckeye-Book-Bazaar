@@ -127,8 +127,23 @@ Anshuman Ranjan:
     - "rails generate migration RemoveOsuEmailFromUsers osu_email:string"  
     - "rails generate devise:views"  
     - "rails generate controller users index"  
-    - Ruby code in app/views/users/index.html.erb  
- 
+    - Ruby code in app/views/users/index.html.erb
+
+(07/25/25)
+    - route.rb: added users#show route to show current user details (My Account button) + set landing page to home#index
+    - user_controller.rb: added show method that checks for valid user_id (security) before getting the table entry for current user
+    - users/show.html.erb: Displays the user table contents for the current user (view)
+
+    - application_controller.rb: added requirement for user to be authenticated before using site
+
+    - book_listing/search.html.erb: created view that displays search results for book listing by isbn, title, and author
+    - book_listings_controller.rb: created method that finds book listings based on isbm, title, and author
+
+    - modified devise/views/edit.html.rb to properly update all feilds in the user model
+
+    - index.html.erb: created the app logo (png) and formatted a minimalistic search/homepage
+    - views/layouts/application.html.erb: created the layout.erb file for all the pages on the site (top banner and side banner)
+
 
 
 
