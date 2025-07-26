@@ -9,7 +9,7 @@
 
   <% if @book_listing.picture.attached? %>
     <p><strong>Picture:</strong></p>
-    <%= image_tag @book_listing.picture.variant(resize_to_limit: [300, 300]), style: "max-width: 300px;" %>
+    <%= image_tag @book_listing.picture, style: "max-width: 300px; height: auto;" %>
   <% else %>
     <p><em>No picture uploaded.</em></p>
   <% end %>

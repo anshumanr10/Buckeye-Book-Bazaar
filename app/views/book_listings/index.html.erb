@@ -9,13 +9,13 @@
       <div class="col-md-2 text-center">
         <% if book_listing.picture.attached? %>
           <%= image_tag book_listing.picture, class: "img-fluid rounded", size: "100x100" %>
-        <% else %>
-          <% #= image_tag 'placeholder.png', size: "100x100", class: "img-fluid rounded" %>
         <% end %>
       </div>
 
       <div class="col-md-7">
-        <h5><strong>Title:</strong> <%= book_listing.isbn %></h5>
+        <% book_info = BookInformation.find_by(isbn: book_listing.isbn) %>
+        <h5><strong>Title:</strong> <%= book_info&.title %></h5>
+        <p><strong>ISBN:</strong> <%= book_listing.isbn %></p>
         <p><strong>Price:</strong> $<%= book_listing.listing_price %></p>
         <p><strong>Condition:</strong> <%= book_listing.condition %></p>
         <p><strong>Seller ID:</strong> <%= book_listing.user_id %></p>
