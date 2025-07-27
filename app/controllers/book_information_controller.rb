@@ -12,6 +12,7 @@ class BookInformationController < ApplicationController
   #  end
   # end
 
+
   # Display all book records
   def index
     @books = BookInformation.all
@@ -45,7 +46,7 @@ class BookInformationController < ApplicationController
         redirect_to books_home_path, notice: "Book information created."
       end
     else
-      render :new, status: :unprocessable_entity
+      render "book_information_listing/new_information", status: :unprocessable_entity
     end
   end
 
