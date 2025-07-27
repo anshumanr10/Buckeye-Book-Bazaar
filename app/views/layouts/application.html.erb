@@ -82,13 +82,19 @@
             </li>
 
             <!-- Add New Listing button added by oliver -->
-            <li class="nav-item">
-              <%= link_to "Add New Listing", new_book_listing_path, class: "nav-link" %>
-            </li>
+            <!-- li class="nav-item"-->
+              <!-- %= link_to "Add New Listing", new_book_listing_path, class: "nav-link" %>-->
+            <!-- /li>-->
+
 
             <!-- Book information button by Yunfeng Wang -->
             <li class="nav-item">
               <%= link_to "Book Information Directory", book_information_index_path, class: "nav-link" %>
+            </li>
+
+            <!-- Transaction History button by Oliver Shen -->
+            <li class="nav-item">
+              <%= link_to "Transaction History", book_purchases_path, class: "nav-link" %>
             </li>
 
 
@@ -105,6 +111,7 @@
                   <%= submit_tag "Log Out", class: "btn btn-danger" %>
                 <% end %>
               </li>
+
             <% end %>
           </ul>
         </div>
