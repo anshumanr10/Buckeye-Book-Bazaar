@@ -19,13 +19,16 @@ Rails.application.routes.draw do
     # root "posts#index"
 
     # @author Anshuman Ranjan
-    # root to: "home#index"
-    # get "/users", to: "users#index"
+    get "/users", to: "users#index", as: :users
+    get "/users/:id", to: "users#show", as: :user
+    get "/home", to: "home#index", as: "home_path"
+    root to: "home#index"
+
     #####
 
     # author Yunfeng Wang
-    root to: "landing#index"
-    get "/home", to: "home#index"
+    # root to: "landing#index"
+    # get "/home", to: "home#index"
     get "/landing", to: "landing#index"
     post "guest_sign_in", to: "guest_sessions#guest_sign_in"
 
@@ -43,6 +46,10 @@ Rails.application.routes.draw do
     post "complete_transaction", on: :member
   end
   resources :transaction_histories, only: [ :index, :show ]
+
+  # @author Anshuman Ranjan 7/25
+  # Search Book Listings (for the homepage search bar)
+  get "search_book_listings", to: "book_listings#search", as: "search_book_listings"
 
 
   # Author Sam Cubberly

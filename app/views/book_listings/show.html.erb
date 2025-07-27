@@ -9,9 +9,23 @@
 
   <% if @book_listing.picture.attached? %>
     <p><strong>Picture:</strong></p>
-    <%= image_tag @book_listing.picture.variant(resize_to_limit: [300, 300]), style: "max-width: 300px;" %>
+    <%= image_tag @book_listing.picture, style: "max-width: 300px; height: auto;" %>
   <% else %>
     <p><em>No picture uploaded.</em></p>
+  <% end %>
+
+  <hr>
+
+  <% if @book_info %>
+    <h3>Book Information</h3>
+    <p><strong>Title:</strong> <%= @book_info.title %></p>
+    <p><strong>Author:</strong> <%= @book_info.author %></p>
+    <p><strong>Genre:</strong> <%= @book_info.genre %></p>
+    <p><strong>Description:</strong> <%= @book_info.description %></p>
+    <p><strong>Keywords:</strong> <%= @book_info.keywords %></p>
+    <p><strong>Categories:</strong> <%= @book_info.categories %></p>
+  <% else %>
+    <p style="color: red;">No matching book information found for this ISBN.</p>
   <% end %>
 
   <hr>

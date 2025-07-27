@@ -10,10 +10,16 @@
 # Validations and additional business logic can be added as needed.
 class BookListing < ApplicationRecord
   belongs_to :user
-  belongs_to :book_information
+  belongs_to :book_information, optional: true
 
   has_one_attached :picture
   validates :user, presence: true
+
+  VALID_ISBN_REGEX = /\A(?=(?:\D*\d){10}(?:(?:\D*\d){3})?$)[\d-]+\z/
+  validates :isbn, presence: true,
+                   format: { with: VALID_ISBN_REGEX,
+                   message: "ISBN must be a valid 10- or 13-digit format, and may include hyphens(-) (e.g., 978-3-16-148410-0)." }
+
 
   # limit the format and size of image
   validate :acceptable_picture

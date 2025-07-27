@@ -2,16 +2,15 @@
 # app/controllers/book_informations_controller.rb
 
 class BookInformationController < ApplicationController
+  # before_action :prevent_guest_modification, only: [:new, :create, :edit, :update, :destroy]
 
-  #before_action :prevent_guest_modification, only: [:new, :create, :edit, :update, :destroy]
+  # private
 
-  #private
-
-  #def prevent_guest_modification
+  # def prevent_guest_modification
   #  if guest_user?
   #    redirect_to home_path, alert: "Guest users cannot modify content."
   #  end
-  #end
+  # end
 
   # Display all book records
   def index
@@ -27,7 +26,8 @@ class BookInformationController < ApplicationController
 
   # Render form to create new book
   def new
-    @book = BookInformation.new
+    @book = BookInformation.new(isbn: params[:isbn]) # Edited by Oliver with (isbn: params[:isbn]),
+    @listing_id = params[:listing_id] # make sure the isbn is the same when cresting listing and book information.
     render "book_information_listing/new_information"
   end
 
@@ -36,12 +36,16 @@ class BookInformationController < ApplicationController
     @book = BookInformation.new(book_params)
     if @book.save
 
-      # Edit by Oliver, Jump to the new page of the BookListing with the ISBN parameter attached
+      # Edit by Oliver, Jump to the book details page
       # Before was -->
       # redirect_to @book, notice: "Book was successfully created."
-      redirect_to new_book_listing_path(isbn: @book.isbn), notice: "Book created! Now add a listing."
+      if params[:listing_id].present?
+        redirect_to book_listing_path(params[:listing_id]), notice: "Book created and listing completed!"
+      else
+        redirect_to books_home_path, notice: "Book information created."
+      end
     else
-      render "book_information_listing/new", status: :unprocessable_entity
+      render :new, status: :unprocessable_entity
     end
   end
 
