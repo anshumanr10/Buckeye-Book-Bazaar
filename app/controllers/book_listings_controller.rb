@@ -86,17 +86,28 @@ class BookListingsController < ApplicationController
 
   # @author Anshuman Ranjan 7/25
   # method to search for book listings (home#index search bar)
-  # used join operator to search in book information table
+  # Logic: Search for book in book_INFORMATION table to see if the book was ever uploaded to our site
+  #        If we found the book in our library, see if there are any current listings available for sale in book_LISTING table (match with isbn)
+
   def search
-  @query = params[:query]
+    @query = params[:query].to_s.downcase.strip
+    @library_results = BookInformation.where("LOWER(book_informations.title) LIKE :q OR LOWER(book_informations.author) LIKE :q OR LOWER(book_informations.isbn) LIKE :q", q: "%#{@query}%")
+    @listing_results = BookListing.where(isbn: @library_results.pluck(:isbn))
 
-  @book_listings = BookListing.joins(:book_information).where(
-    "book_informations.title LIKE :q OR book_informations.author LIKE :q OR book_informations.isbn LIKE :q",
-    q: "%#{@query}%"
-  )
+    puts "SEARCH RESULTS: Book_Info Items: #{@library_results.count} matched with Book_Listing Items: #{@listing_results} for query: #{@query}"
   end
-  # end of contributions Anshuman Ranjan
 
+  # method to search for book listings ("add new listing" search bar)
+  # Logic: Search for book in book_INFORMATION table to see if the book was ever uploaded to our site
+  #        the if condition is required because the form and search results have been combined into one page (the submit button will add "#query" to URL and use this same view again to show results)
+  def find_book
+    if params[:query].present?
+      @query = params[:query].to_s.downcase.strip
+      @library_results = BookInformation.where("LOWER(book_informations.title) LIKE :q OR LOWER(book_informations.author) LIKE :q OR LOWER(book_informations.isbn) LIKE :q", q: "%#{@query}%")
+    end
+  end
+
+  # end of contributions Anshuman Ranjan
 
   private
     # Use callbacks to share common setup or constraints between actions.

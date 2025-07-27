@@ -40,6 +40,11 @@ Rails.application.routes.draw do
   resources :book_information, controller: "book_information", as: "book_information"
   get "books", to: "book_information#index", as: "books_home"
 
+  # @author Anshuman Ranjan 7/25
+  # Search Book Listings (for the homepage search bar)
+  get "/book_listings/search", to: "book_listings#search", as: "search_book_listings"
+  get "/book_listings/find_book", to: "book_listings#find_book", as: "find_book_for_listing"
+
   # @author Oliver Shen 7/19/2025
   # Book Listings route
   resources :book_listings do
@@ -51,13 +56,9 @@ Rails.application.routes.draw do
   # Search Book Listings (for the homepage search bar)
   get "search_book_listings", to: "book_listings#search", as: "search_book_listings"
 
-  # @author Sam Cubberly 7/27
-  # Reduce the amount of listings
-  get "find_books", to: "book_listings#find_books", as: "find_books"
-
   # Author Sam Cubberly
-  resources :book_purchases, :only => [:new, :index, :create, :destroy]
-  resources :wishlists, :only => [:new, :index, :show, :create, :destroy]
-  	get "wishlist_user", to: "wishlists#user"
-	#get "wishlist/new/:book_information_id", to: "wishlists#new", as: "new_wishlist_book"
+  resources :book_purchases, only: [ :new, :index, :create, :destroy ]
+  resources :wishlists, only: [ :new, :index, :show, :create, :destroy ]
+    get "wishlist_user", to: "wishlists#user"
+  # get "wishlist/new/:book_information_id", to: "wishlists#new", as: "new_wishlist_book"
 end
