@@ -9,7 +9,6 @@ class WishlistsController < ApplicationController
   #Created 7/19 to show the wishlist
   def index
 	@wishlists = Wishlist.all
-	@bookInfos = BookInformation.all  
   end
 
   def user

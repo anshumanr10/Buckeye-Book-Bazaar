@@ -2,13 +2,14 @@
 
 
 <%= form_with model: @wishlist do |form| %>
-	<div>
+	<div style= "display: none;">
 		<%= form.label :user_id %>
 		<%= form.number_field :user_id, value: current_user.id %>
 	</div>
-	<div>
+	<div style= "display: none;">
 		<%= form.label :book_information_id %>
-		<%= form.number_field :book_information_id %>
+		<%= form.number_field :book_information_id, value: params[ :wishlist ][:book_information_id] %>
 	</div>
+	<h1>Add to wishlist?</h1>
 	<%= form.submit %>
 <% end %>

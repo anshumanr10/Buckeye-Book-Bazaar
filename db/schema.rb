@@ -55,6 +55,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_07_25_230836) do
     t.string "isbn"
     t.decimal "listing_price"
     t.string "condition"
+    t.string "picture"
     t.integer "user_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
@@ -70,19 +71,6 @@ ActiveRecord::Schema[8.0].define(version: 2025_07_25_230836) do
     t.integer "buyer_id"
     t.integer "price"
     t.integer "book_information_id"
-  end
-
-  create_table "transaction_histories", force: :cascade do |t|
-    t.string "isbn"
-    t.decimal "listing_price"
-    t.string "condition"
-    t.string "picture"
-    t.integer "user_id", null: false
-    t.integer "buyer_id", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["buyer_id"], name: "index_transaction_histories_on_buyer_id"
-    t.index ["user_id"], name: "index_transaction_histories_on_user_id"
   end
 
   create_table "users", force: :cascade do |t|
@@ -112,6 +100,4 @@ ActiveRecord::Schema[8.0].define(version: 2025_07_25_230836) do
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "book_listings", "users"
-  add_foreign_key "transaction_histories", "users"
-  add_foreign_key "transaction_histories", "users", column: "buyer_id"
 end
