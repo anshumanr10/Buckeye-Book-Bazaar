@@ -1,6 +1,18 @@
 <!-- author Yunfeng Wang 07/18/2025-->
 <h1 class="mb-4">Add New Book</h1>
 
+<% if @book.errors.any? %>
+  <div class="alert alert-danger">
+    <h4>Book could not be saved:</h4>
+    <ul>
+      <% @book.errors.full_messages.each do |msg| %>
+        <li><%= msg %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+
 <%= form_with(model: @book, url: book_information_index_path, local: true) do |form| %>
   <%= hidden_field_tag :listing_id, params[:listing_id] %>
   <div class="mb-3">
