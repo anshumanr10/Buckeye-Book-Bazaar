@@ -22,7 +22,7 @@
         <li>
           <strong><%= book.title %></strong> by <%= book.author %><br>
           ISBN: <%= book.isbn %><br>
-          <%= link_to "List this Book", new_book_listing_path(isbn: book.isbn), class: "btn btn-sm btn-success mt-1" %>
+          <%= link_to "List this Book", new_book_listing_path(isbn: book.isbn, book_information_id: book.id), class: "btn btn-sm btn-success mt-1" %>
         </li>
       <% end %>
     </ul>
