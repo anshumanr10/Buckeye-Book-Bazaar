@@ -20,6 +20,7 @@ class WishlistsController < ApplicationController
 
   def show
 	@wishlist = Wishlist.find(params[:id])
+	@book = BookInformation.find( @wishlist.book_information_id)
 	if @wishlist.nil?
 		redirect_to action: :index
 	end
