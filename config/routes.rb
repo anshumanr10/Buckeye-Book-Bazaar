@@ -52,9 +52,6 @@ Rails.application.routes.draw do
   end
   resources :transaction_histories, only: [ :index, :show ]
 
-  # @author Anshuman Ranjan 7/25
-  # Search Book Listings (for the homepage search bar)
-  get "search_book_listings", to: "book_listings#search", as: "search_book_listings"
 
   # Author Sam Cubberly
   resources :book_purchases, only: [ :new, :index, :create, :destroy ]
