@@ -76,7 +76,6 @@ class BookListingsController < ApplicationController
       buyer_id: current_user.id,
       seller_id: book.user_id,
       price: book.listing_price,
-      isbn: book.isbn,
       book_information_id: book_info.id
     )
 
