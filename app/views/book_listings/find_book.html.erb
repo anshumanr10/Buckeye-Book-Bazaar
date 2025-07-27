@@ -1,0 +1,33 @@
+<!-- @author Anshuman Ranjan -->
+<!-- @created 7/25/25 -->
+<!-- Search view for adding a new listing -->
+<!-- This view is SPECIFICALLY to search for a book when the user wants to add a new listing.-->
+<!-- Logic: if the book already exists in our library, it will route the user to "add new listing" page -->
+<!--        if the book is new to our system, it will ask user to enter book details ("add new book information") and then route them to "add new listing" page -->
+
+<h2>Let's see if we have your book in our library...</h2>
+
+<%= form_with url: find_book_for_listing_path, method: :get, local: true, class: "w-50" do %>
+    <div class="input-group">
+        <%= text_field_tag :query, params[:query], placeholder: "Search for books by title, author, or ISBN", class: "form-control" %>
+        <button class="btn btn-danger" type="submit">Search</button>
+    </div>
+<% end %>
+
+<% if defined?(@library_results) %>
+  <% if @library_results.any? %>
+    <h3>Results:</h3>
+    <ul>
+      <% @library_results.each do |book| %>
+        <li>
+          <strong><%= book.title %></strong> by <%= book.author %><br>
+          ISBN: <%= book.isbn %><br>
+          <%= link_to "List this Book", new_book_listing_path(isbn: book.isbn), class: "btn btn-sm btn-success mt-1" %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p>No matches found.</p>
+    <%= link_to "Add new book to the library", new_book_information_path(isbn: params[:query]), class: "btn btn-warning" %>
+  <% end %>
+<% end %>
