@@ -81,8 +81,9 @@
               <%= link_to "Add New Listing", new_book_listing_path, class: "nav-link" %>
             </li>
 
+	    <!-- Edited Sam Cubberly, corrected the wishlist_user_path -->
             <li class="nav-item">
-              <%= link_to "My Wishlist", wishlists_path, class: "nav-link" %>
+              <%= link_to "My Wishlist", wishlist_user_path, class: "nav-link" %>
             </li>
             <% if current_user %>
               <li class="nav-item">
