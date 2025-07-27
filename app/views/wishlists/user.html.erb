@@ -20,7 +20,7 @@
                                                 <input type="hidden" name = "_method" value="delete" />
                                                 <button type="submit">Destroy</button>
                                         </form>
-
+					<%= link_to "Book Listing", book_listings_path( book_information_id: wishList.book_information_id ), class: "btn btn-outline-primary w-100" %>
                                 </div>
                         </div>
                 <% end %>

@@ -34,6 +34,7 @@
           <!--<%= link_to "Delete", book_information_path(book), method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-outline-danger btn-sm" %>-->
 	  <!-- Added by Sam Cubberly 7/26 -->
 	  <%= link_to "Add to Wishlist", new_wishlist_path(wishlist: {book_information_id: book.id, user_id: current_user.id }),class: "btn btn-outline-primary w-100" %>
+	  <%= link_to "Book Listing", book_listings_path( book_information_id: book.id ), class: "btn btn-outline-primary w-100" %>
         </td>
       </tr>
     <% end %>

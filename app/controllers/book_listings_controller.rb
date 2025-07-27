@@ -3,8 +3,10 @@ class BookListingsController < ApplicationController
   before_action :set_book_listing, only: %i[ show edit update destroy ]
 
   # GET /book_listings
+  # @edited Sam Cubberly - gave logic to aid with searching
   def index
-    @book_listings = BookListing.all
+	@book_listings = (params.include? :book_information_id ) ? 
+		BookListing.where( book_information_id: params[:book_information_id] ) : BookListing.all
   end
 
   # GET /book_listings/1

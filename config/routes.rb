@@ -51,6 +51,9 @@ Rails.application.routes.draw do
   # Search Book Listings (for the homepage search bar)
   get "search_book_listings", to: "book_listings#search", as: "search_book_listings"
 
+  # @author Sam Cubberly 7/27
+  # Reduce the amount of listings
+  get "find_books", to: "book_listings#find_books", as: "find_books"
 
   # Author Sam Cubberly
   resources :book_purchases, :only => [:new, :index, :create, :destroy]
