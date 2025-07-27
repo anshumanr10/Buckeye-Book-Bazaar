@@ -1,8 +1,40 @@
-config/master.key = 8371d36d4bae19004e901cb32dcbd509
 # Project-6-MasterRubyInsane
 
-# Description
-Buckeye Book Bazaar, a web application that allows OSU students to buy and sell used books.  
+# Description (@author Anshuman Ranjan)
+Title: Buckeye Book Bazaar
+Description: A web application that allows OSU students to buy and sell used books. 
+
+Getting Started: We utilized Ruby on Rails' built-in local development server for testing/viewing the site. To run a demo of the site:
+    - Clone project directory
+    - Open terminal and switch current directory to the project directory
+    - Ensure you have Ruby + Bundler Installed:
+        - rbenv install 3.2.2
+        - gem install bundler
+    - Install all required gems using:
+        - bundle install
+    - Setup the database:
+        - rails db:create
+        - rails db:migrate
+    - **IMPORTANT**: YOU NEED A MASTER KEY to access the project. Add the key below to the corresponding directory:
+        - /config/master.key = 8371d36d4bae19004e901cb32dcbd509
+        - Contact project owner (Anshuman Ranjan: ranjan.33@osu.edu) for issues regarding the key
+    - Begin the rails server:
+        - rails server
+    - In your browser, visit: http://localhost:3000
+
+How to Navigate the site:
+    - Our site requires you to create an account using a "@osu.edu" email address (the email doesn't actually have to exist, so you can use "test@osu.edu")
+        - The site will use cookies to generate an ActiveSession (Devise). Disabling cookies will prevent you from logging in/ signing up
+        - You will have access to all the buttons/features of the site until you hit logout in the left banner, after which you will need to sign up/sign in again
+Limitations:
+    - The "Forgot Password" system technically works, but we didn't set up the mailer service, so you will not recieve an email with options to reset your password, instead:
+        - rails console
+        - User.all (find your account's user_id)
+        - User.delete {your_user_id}
+        - Create a new account
+    
+
+    
   
 # Managers
 Overall Project Manager:  Anshuman Ranjan  
@@ -137,13 +169,18 @@ Anshuman Ranjan:
     - application_controller.rb: added requirement for user to be authenticated before using site
 
     - book_listing/search.html.erb: created view that displays search results for book listing by isbn, title, and author
-    - book_listings_controller.rb: created method that finds book listings based on isbm, title, and author
+    - book_listings_controller.rb: created method that finds book listings based on isbn, title, and author (uses both book information and book listing tables)
 
-    - modified devise/views/edit.html.rb to properly update all feilds in the user model
+    - modified devise/views/edit.html.rb to properly update all fields in the user model
 
     - index.html.erb: created the app logo (png) and formatted a minimalistic search/homepage
     - views/layouts/application.html.erb: created the layout.erb file for all the pages on the site (top banner and side banner)
 
+(07/27/25)
+    - book_listing/find_book.html.erb: created view that provides search bar + results for books in book information so that user can create a new listing for that book.
+        if the book is not found in listing, gives user the option to add the book to the database/library so they can create a listing for it (book information has_many book_listing)
+    - book_listing/search.html.erb updated to follow the same bootstrap design conventions as the rest of the team
+    - Created instructions on how to setup/test application in readme.md: Description
 
 
 
