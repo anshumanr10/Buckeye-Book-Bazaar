@@ -1,3 +1,5 @@
-<p>This is the show page</p>
-<p><%= @wishlist.book_information_id %></p>
-<p><%= @wishlist.user_id %></p>
+<p>Added Book To Wishlist!</p>
+<p>Title: <%= @book.title %></p>
+<p>Author: <%= @book.author %></p>
+<%= link_to "Show Wishlist", wishlist_user_path, class: "btn btn-outline-primary w-100" %>
+<%= link_to "Return Home", home_path, class: "btn btn-outline-primary w-100" %>

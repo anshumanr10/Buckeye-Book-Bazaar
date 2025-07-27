@@ -1,6 +1,3 @@
-<p>Enter Into the Wishlist</p>
-
-
 <%= form_with model: @wishlist do |form| %>
 	<div style= "display: none;">
 		<%= form.label :user_id %>
@@ -10,6 +7,7 @@
 		<%= form.label :book_information_id %>
 		<%= form.number_field :book_information_id, value: params[ :wishlist ][:book_information_id] %>
 	</div>
-	<h1>Add to wishlist?</h1>
-	<%= form.submit %>
+	<h1>Confirm Submisstion Into Wishlist</h1>
+	<%= form.submit "Submit Wishlist" %>
 <% end %>
+<%= link_to "Return Home", home_path, class: "btn btn-outline-primary w-100"%>
