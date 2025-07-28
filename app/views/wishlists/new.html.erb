@@ -1,4 +1,4 @@
-<%= form_with model: @wishlist do |form| %>
+<%= form_with(model: @wishlist, html: { class: "btn-primary" }) do |form| %>
 	<div style= "display: none;">
 		<%= form.label :user_id %>
 		<%= form.number_field :user_id, value: current_user.id %>
@@ -7,7 +7,9 @@
 		<%= form.label :book_information_id %>
 		<%= form.number_field :book_information_id, value: params[ :wishlist ][:book_information_id] %>
 	</div>
-	<h1>Confirm Submisstion Into Wishlist</h1>
-	<%= form.submit "Click Here to Confirm Wishlist Submission" %>
+	<h1>You Are About To Add This Book To Your Wishlist:</h1>
+	<% book = BookInformation.find( params[:wishlist][:book_information_id]) %>
+	<h4><em>Title: </em><%= book.title %></h4>
+	<h4><em>Author: </em><%= book.author %></h4>
+	<%= form.submit "Click Here to Confirm Wishlist Submission", class: "btn btn-primary" %>
 <% end %>
-<%= link_to "Return Home", root_path, class: "btn btn-outline-primary w-100"%>

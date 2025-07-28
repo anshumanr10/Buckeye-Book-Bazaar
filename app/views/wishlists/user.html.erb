@@ -4,25 +4,20 @@
 
         <% @wishlists.each do |wishList| %>
                         <div class = "book">
-                                <div>Image Goes Here</div>
-
                                 <div>
-                                        <p>User: <%= wishList.user_id %></p>
-                                        <p>ISBN: <%= wishList.book_information.isbn %></p>
-					<p>Title: <%= wishList.book_information.title %></p>
-					<p>Author: <%= wishList.book_information.author %></p>
-					<p>Genre: <%= wishList.book_information.genre %></p>
-					<p>Description: <%= wishList.book_information.description %></p>
+					<h5><em>Title: </em><%= wishList.book_information.title %></h5>
+					<h6><em>Author: </em><%= wishList.book_information.author %></h6>
+					<h6><em>Date Added: </em><%= wishList.created_at.to_date %></h6>
+					<%= link_to "More Information", book_information_path( id: wishList.book_information_id), class: "btn btn-primary wishButtons" %>
                                 </div>
                                 <div>
 
                                         <form class="button_to" method="post" action="/wishlists/<%= wishList.id %>">
                                                 <input type="hidden" name = "_method" value="delete" />
-                                                <button type="submit">Destroy</button>
+                                                <button type="submit" class= "btn btn-danger wishButtons">Remove From Wishlist (double click)</button>
                                         </form>
-					<%= link_to "Book Listing", book_listings_path( book_information_id: wishList.book_information_id ), class: "btn btn-outline-primary w-100" %>
-                                </div>
+					<%= link_to "Search For Listings", book_listings_path( book_information_id: wishList.book_information_id ), class: "btn btn-primary wishButtons" %>
+				</div>
                         </div>
                 <% end %>
 </div>
-<%= link_to "Return Home", root_path, class: "btn btn-outline-primary w-100" %>

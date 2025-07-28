@@ -12,10 +12,7 @@ class WishlistsController < ApplicationController
   end
 
   def user
-	@wishlists = Wishlist.all.reduce [] do | acc , wish | 
-		acc << wish if wish.user_id == current_user.id 
-  	end
-	@wishlists = [] if @wishlists.nil?
+	@wishlists = Wishlist.where( user_id: current_user.id )
   end
 
   def show

@@ -1,5 +1,4 @@
-<p>Added Book To Wishlist!</p>
-<p>Title: <%= @book.title %></p>
-<p>Author: <%= @book.author %></p>
-<%= link_to "Show Wishlist", wishlist_user_path, class: "btn btn-outline-primary w-100" %>
-<%= link_to "Return Home", root_path, class: "btn btn-outline-primary w-100" %>
+<h1>Added Book To Wishlist!</h1>
+<h4><em>Title: </em><%= @book.title %></h4>
+<h4><em>Author: </em><%= @book.author %></h4>
+<%= link_to "Show Wishlist", wishlist_user_path, class: "btn btn-primary" %>

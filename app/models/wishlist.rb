@@ -9,6 +9,6 @@ class Wishlist < ApplicationRecord
 
 	#Formatting the constraints correctly
 	validates :user_id, presence: true
-	validates :book_information_id, presence: true, uniqueness: true
+	validates :book_information_id, presence: true, uniqueness: { scope: :user_id, message: "Each user can add a book only once!" }
 
 end
