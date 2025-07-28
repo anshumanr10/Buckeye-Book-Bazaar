@@ -176,11 +176,28 @@ Anshuman Ranjan:
     - index.html.erb: created the app logo (png) and formatted a minimalistic search/homepage
     - views/layouts/application.html.erb: created the layout.erb file for all the pages on the site (top banner and side banner)
 
+<<<<<<< HEAD
 (07/27/25)
     - book_listing/find_book.html.erb: created view that provides search bar + results for books in book information so that user can create a new listing for that book.
         if the book is not found in listing, gives user the option to add the book to the database/library so they can create a listing for it (book information has_many book_listing)
     - book_listing/search.html.erb updated to follow the same bootstrap design conventions as the rest of the team
     - Created instructions on how to setup/test application in readme.md: Description
+=======
+Yunfeng Wang:
+    - Designed and implemented the Book Information module
+    - Developed the full controller (book_information_controller.rb) with index, new, create, edit, update, and show actions
+    - Created views including new_information.html.erb, index.html.erb, and others to allow viewing and managing system-wide book metadata (ISBN, title, author, etc.)
+    - Reworked internal routing logic to avoid collision with Book Listing and preserve system modularity.
+    - Integrated system-wide book metadata with user-facing features, linked Book Information entries with wishlist buttons
+    - Separated general book information from actual listings to ensure cleaner user experience
+    - Diagnosed and fixed Missing template errors by customizing render paths in controller to accommodate renamed view files
+    - Maintained book_information_index_path clarity in the sidebar navigation
+    - Modified left sidebar (layouts/application.html.erb), added new navigation item: “Book Information” (later renamed to “Book Information Dierctory” for clarity)
+    - Implemented presence validation for key fields, like presence of ISBN, title, and author in the BookInformation model 
+    - Displayed validation errors in the form, with proper status code (:unprocessable_entity)
+
+
+>>>>>>> fed2fb3 (update Readme)
 
 
 
