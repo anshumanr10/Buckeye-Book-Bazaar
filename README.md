@@ -176,13 +176,12 @@ Anshuman Ranjan:
     - index.html.erb: created the app logo (png) and formatted a minimalistic search/homepage
     - views/layouts/application.html.erb: created the layout.erb file for all the pages on the site (top banner and side banner)
 
-<<<<<<< HEAD
 (07/27/25)
     - book_listing/find_book.html.erb: created view that provides search bar + results for books in book information so that user can create a new listing for that book.
         if the book is not found in listing, gives user the option to add the book to the database/library so they can create a listing for it (book information has_many book_listing)
     - book_listing/search.html.erb updated to follow the same bootstrap design conventions as the rest of the team
     - Created instructions on how to setup/test application in readme.md: Description
-=======
+    
 Yunfeng Wang:
     - Designed and implemented the Book Information module
     - Developed the full controller (book_information_controller.rb) with index, new, create, edit, update, and show actions
@@ -197,7 +196,6 @@ Yunfeng Wang:
     - Displayed validation errors in the form, with proper status code (:unprocessable_entity)
 
 
->>>>>>> fed2fb3 (update Readme)
 
 
 
