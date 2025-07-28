@@ -71,12 +71,12 @@ class BookListingsController < ApplicationController
       return
     end
 
+    # @edit Sam Cubberly 7/27 - Removed the isbn
     BookPurchase.create!(
       pickupLocation: "Contact seller directly",
       buyer_id: current_user.id,
       seller_id: book.user_id,
       price: book.listing_price,
-      isbn: book.isbn,
       book_information_id: book_info.id
     )
 
