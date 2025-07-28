@@ -1,3 +1,7 @@
+<!-- @author Sam -->
+<!-- @created 7/20/25 -->
+<!-- @Edited Oliver Shen -->
+<!-- @created 7/26/25 -->
 <h2 class="mb-3">Sold Books</h2>
 <% @sold_books.each do |bookpurchase| %>
   <div class="card mb-3 p-3 shadow-sm" style="border-radius: 15px;">
@@ -5,7 +9,7 @@
     <p><strong>Buyer:</strong> <%= User.find(bookpurchase.buyer_id).email rescue "N/A" %></p>
     <p><strong>Price:</strong> $<%= bookpurchase.price %></p>
     <p><strong>Book ID:</strong> <%= bookpurchase.book_information_id %></p>
-    <p><strong>Transaction Date:</strong> <%= bookpurchase.created_at.strftime("%Y-%m-%d %H:%M") %></p>
+    <p><strong>Transaction Date:</strong> <%= bookpurchase.created_at.strftime("%Y-%m-%d") %></p>
 
     <form class="button_to" method="post" action="/book_purchases/<%= bookpurchase.id %>">
       <input type="hidden" name="_method" value="delete" />
@@ -24,7 +28,7 @@
     <p><strong>Seller:</strong> <%= User.find(bookpurchase.seller_id).email rescue "N/A" %></p>
     <p><strong>Price:</strong> $<%= bookpurchase.price %></p>
     <p><strong>Book ID:</strong> <%= bookpurchase.book_information_id %></p>
-    <p><strong>Transaction Date:</strong> <%= bookpurchase.created_at.strftime("%Y-%m-%d %H:%M") %></p>
+    <p><strong>Transaction Date:</strong> <%= bookpurchase.created_at.strftime("%Y-%m-%d") %></p>
 
     <form class="button_to" method="post" action="/book_purchases/<%= bookpurchase.id %>">
       <input type="hidden" name="_method" value="delete" />

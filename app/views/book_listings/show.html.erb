@@ -39,19 +39,20 @@
 
   <p>Please contact the seller directly to arrange pickup and payment.</p>
 
-  <%= link_to "Back to All Listings", book_listings_path, class: "btn btn-success" %>
-  <%= link_to "Back to Book information", book_information_index_path, class: "btn btn-success" %>
-  
-  <% if current_user == @book_listing.user %>
-    <!-- if seller in this page -->
-      <%= form_with url: book_listing_path(@book_listing), method: :delete, local: true do %>
-      <%= submit_tag "Delete the list", class: "btn btn-danger" %>
+  <div class="d-flex gap-2 mt-3">
+    <%= link_to "Back to All Listings", book_listings_path, class: "btn btn-success" %>
+    <%= link_to "Back to Book information", book_information_index_path, class: "btn btn-success" %>
+    
+    <% if current_user == @book_listing.user %>
+      <!-- if seller in this page -->
+        <%= form_with url: book_listing_path(@book_listing), method: :delete, local: true do %>
+        <%= submit_tag "Delete the list", class: "btn btn-danger" %>
+      <% end %>
+    <% else %>
+      <!-- if buyer in this page -->
+      <%= form_with url: complete_transaction_book_listing_path(@book_listing), method: :post, local: true do %>
+        <%= submit_tag "Buy it!", class: "btn btn-success" %>
+      <% end %>
     <% end %>
-  <% else %>
-    <!-- if buyer in this page -->
-    <%= form_with url: complete_transaction_book_listing_path(@book_listing), method: :post, local: true do %>
-      <%= submit_tag "Buy it!", class: "btn btn-success" %>
-    <% end %>
-  <% end %>
-
+  </div>
 </div>

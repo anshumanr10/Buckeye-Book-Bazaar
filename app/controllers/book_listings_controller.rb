@@ -5,8 +5,8 @@ class BookListingsController < ApplicationController
   # GET /book_listings
   # @edited Sam Cubberly - gave logic to aid with searching
   def index
-	@book_listings = (params.include? :book_information_id ) ? 
-		BookListing.where( book_information_id: params[:book_information_id] ) : BookListing.all
+  @book_listings = (params.include? :book_information_id) ?
+    BookListing.where(book_information_id: params[:book_information_id]) : BookListing.all
   end
 
   # GET /book_listings/1
@@ -76,6 +76,7 @@ class BookListingsController < ApplicationController
       buyer_id: current_user.id,
       seller_id: book.user_id,
       price: book.listing_price,
+      isbn: book.isbn,
       book_information_id: book_info.id
     )
 

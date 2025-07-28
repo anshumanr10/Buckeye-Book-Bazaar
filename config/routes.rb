@@ -50,7 +50,6 @@ Rails.application.routes.draw do
   resources :book_listings do
     post "complete_transaction", on: :member
   end
-  resources :transaction_histories, only: [ :index, :show ]
 
 
   # Author Sam Cubberly
