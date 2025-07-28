@@ -19,11 +19,20 @@
     <h3>Results:</h3>
     <ul>
       <% @library_results.each do |book| %>
-        <li>
-          <strong><%= book.title %></strong> by <%= book.author %><br>
-          ISBN: <%= book.isbn %><br>
-          <%= link_to "List this Book", new_book_listing_path(isbn: book.isbn, book_information_id: book.id), class: "btn btn-sm btn-success mt-1" %>
-        </li>
+
+        <!-- Copied Book listing design structure to maintain consistent formatting of site -->
+        <div class="card mb-3 p-3 shadow-sm" style="border-radius: 15px;">
+            <div class="row g-3 align-items-center">
+                <div class="col-md-7">
+                    <h5><strong>Title:</strong> <%= book.title %></h5>
+                    <p><strong>Author:</strong> <%= book.author %></p>
+                    <p><strong>ISBN:</strong> <%= book.isbn %></p>
+                </div>
+                <div class="col-md-3 d-flex flex-column align-items-end gap-2">
+                    <%= link_to "Create New Listing", new_book_listing_path(isbn: book.isbn, book_information_id: book.id), class: "btn btn-success w-100" %>
+                </div>
+            </div>
+        </div>
       <% end %>
     </ul>
   <% else %>

@@ -42,8 +42,8 @@ Rails.application.routes.draw do
 
   # @author Anshuman Ranjan 7/25
   # Search Book Listings (for the homepage search bar)
-  get "/book_listings/search", to: "book_listings#search", as: "search_book_listings"
-  get "/book_listings/find_book", to: "book_listings#find_book", as: "find_book_for_listing"
+  get "/book_listings/search", to: "book_listings#search", as: :search_book_listings
+  get "/book_listings/find_book", to: "book_listings#find_book", as: :find_book_for_listing
 
   # @author Oliver Shen 7/19/2025
   # Book Listings route

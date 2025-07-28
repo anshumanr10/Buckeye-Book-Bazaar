@@ -8,10 +8,17 @@
 <% if @library_results.any? %>
   <ul class="list-group">
     <% @library_results.each do |book| %>
+
       <li class="list-group-item">
-        <strong><%= book.title %></strong> by <%= book.author %><br>
-        ISBN: <%= book.isbn %><br>
-        <%= link_to "View", book_listing_path(book), class: "btn btn-sm btn-primary mt-1" %>
+        <div class="row align-items-center">
+          <div class="col-md-10">
+            <strong><%= book.title %></strong> by <%= book.author %><br>
+            ISBN: <%= book.isbn %>
+          </div>
+          <div class="col-md-2 text-end">
+            <%= link_to "View", book_information_path(book), class: "btn btn-sm btn-primary" %>
+          </div>
+        </div>
       </li>
     <% end %>
   </ul>
@@ -28,6 +35,36 @@
       <% book = listing.book_information %>
       <strong><%= book&.title || "Unknown title" %></strong> - $<%= listing.listing_price %> - Condition: <%= listing.condition %>
     </div>
+    
+    <!-- Copied Book listing design structure to maintain consistent formatting of site -->
+    <div class="card mb-3 p-3 shadow-sm" style="border-radius: 15px;">
+      <div class="row g-3 align-items-center">
+        
+        <div class="col-md-2 text-center">
+          <% if listing.picture.attached? %>
+            <%= image_tag listing.picture, class: "img-fluid rounded", size: "100x100" %>
+          <% end %>
+        </div>
+
+        <div class="col-md-7">
+          <% book_info = BookInformation.find_by(isbn: listing.isbn) %>
+          <h5><strong>Title:</strong> <%= book_info&.title %></h5>
+          <p><strong>ISBN:</strong> <%= listing.isbn %></p>
+          <p><strong>Price:</strong> $<%= listing.listing_price %></p>
+          <p><strong>Condition:</strong> <%= listing.condition %></p>
+          <p><strong>Seller ID:</strong> <%= listing.user_id %></p>
+        </div>
+
+        <div class="col-md-3 d-flex flex-column align-items-end gap-2">
+
+          <%= link_to "Buy", book_listing_path(listing), class: "btn btn-success w-100" %>
+          <%= link_to "Add to Wishlist", new_wishlist_path(wishlist: {book_information_id: listing.book_information_id, user_id: current_user.id }),class: "btn btn-outline-primary w-100" %>
+        </div>
+
+
+      </div>
+    </div>
+
   <% end %>
 <% else %>
   <p>No Listings Currently Available</p>
