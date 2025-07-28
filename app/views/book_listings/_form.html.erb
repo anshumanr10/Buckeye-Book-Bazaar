@@ -13,6 +13,11 @@
   <% end %>
 
   <h3>Book With ISBN: <%= params[:isbn] %> </h3>
+
+  <!-- 
+	@edited Sam Cubberly
+	Hid the first two parts, and then set them with default value 
+-->
   <div style= "display: none;">
 	<%= form.label :book_information_id,  style: "display: block" %>
 	<%= form.number_field :book_information_id, value: params[:book_information_id] %>
@@ -22,6 +27,7 @@
     <%= form.label :isbn, style: "display: block" %>
     <%= form.text_field :isbn, value: params[:isbn] %>
   </div>
+  <!-- End of Sam's contributions -->
 
   <div>
     <%= form.label :listing_price, style: "display: block" %>

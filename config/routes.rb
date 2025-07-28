@@ -53,8 +53,10 @@ Rails.application.routes.draw do
 
 
   # Author Sam Cubberly
+  # Routes to book_purchases and wishlists
   resources :book_purchases, only: [ :new, :index, :create, :destroy ]
   resources :wishlists, only: [ :new, :index, :show, :create, :destroy ]
+    #routes to the user index for wishlists
     get "wishlist_user", to: "wishlists#user"
-  # get "wishlist/new/:book_information_id", to: "wishlists#new", as: "new_wishlist_book"
 end
+

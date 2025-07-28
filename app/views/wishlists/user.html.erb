@@ -1,3 +1,6 @@
+<!-- @author Sam Cubberly
+	Shows only the current user's wishlist entries
+-->
 <h1>My Wishlist: </h1>
 
 <div class = "wishlist">
@@ -11,7 +14,7 @@
 					<%= link_to "More Information", book_information_path( id: wishList.book_information_id), class: "btn btn-primary wishButtons" %>
                                 </div>
                                 <div>
-
+					<!-- Deletes the wishlist -->
                                         <form class="button_to" method="post" action="/wishlists/<%= wishList.id %>">
                                                 <input type="hidden" name = "_method" value="delete" />
                                                 <button type="submit" class= "btn btn-danger wishButtons">Remove From Wishlist (double click)</button>

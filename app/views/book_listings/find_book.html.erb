@@ -29,8 +29,11 @@
                     <p><strong>ISBN:</strong> <%= book.isbn %></p>
                 </div>
                 <div class="col-md-3 d-flex flex-column align-items-end gap-2">
+	
+		    <!-- Edit Sam Cubberly - added the book_information_id so that the listing form can more easily be submitted -->
                     <%= link_to "Create New Listing", new_book_listing_path(isbn: book.isbn, book_information_id: book.id), class: "btn btn-success w-100" %>
-                </div>
+        
+	        </div>
             </div>
         </div>
       <% end %>

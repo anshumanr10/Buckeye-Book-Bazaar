@@ -240,6 +240,69 @@ Integrated BookListing with BookInformation
 * In book_information_controller.rb#create: used passed parameters to redirect back to the listing’s show page after adding the missing book
 * In index.html.erb, used ISBN as a key to display associated book metadata such as title and author from the BookInformation table
 
+- Sam Cubberly
+	- Models / DB
+		- Created book_purchases table
+			- book_purchase model
+				- used foreign_key to establish two foreign keys to user
+				- used validations to determine non-null and length
+		- Created wishlists table
+			- wishlist model
+				- validates for constraints
+				- used uniqueness: { scope: ... } to make sure that for each user, book_information is unique	
+		- Book_information model
+			- Created the has_many relationships ith book_purchases, wishlists, and book_listings
+		- User Model
+			- received the foreign_key in book_purchase, using has_many nd inverse_of
+	- Controllers
+		- Book_listings
+			- Changed index method to allow for filtered book_listigns by book_id, using params from a get request
+		- Book_purchases controller
+			- created the new, show, create, destroy methods
+			- checked params using require and permit	
+			- used .include? to check for params, and used BookListing.where  check for a condition
+			- condition was matching the book_information_id
+		- Wishlists controller
+			- created new, index, user, show, create, destroy
+			- checked params using require and permit
+			- filtered user to show only the current user's wishlist
+	- Views
+		- Book_information
+			- index: added buttons using link_to
+				- sent parameters in the new_wishlist_path and book_listings_path
+				- used bootstrap for the btn-primary styling of buttons
+		- Book Listing
+			- find_book: sent the book_information_id param to the new book listing form
+				- this is so that it can be connected to the book_information table
+			- form.html.erb
+				- used style= "display: none;" to hide the first two parts of the form
+				- used value in the form.number_field to set a default value into the form
+					- because of none display, it can't be changed by the user before submission
+			- Index
+				- added a button to wishlist, passing the proper parameters and bootstrap
+		- Book Purchases
+			- destroy
+			- new.html.erb
+				- used the form_with model to create a form
+				- form.submit, form.label, form.text/number_field
+			- show.html.erb: Just listed buyer and seller and pickuplocation
+		- Layouts
+			- application.html.erb
+				- edited to make sure that the correct wishlist path was called
+		- wishlists
+			- destroy.html.erb
+			- index and user html
+				- used link_to to send a get request to book_information and book_listings
+				- used logic on slides to delete an entry in the wishlist
+					- form sends get request for wishlist id, then sends a delete request		
+			- new
+				- used form_with model
+				- hid the user so that I can call the current_user.id in devise
+				- Submitting the form using form.submit
+	- Routes
+		- used resource to produce all of the usual controller method routes
+		- used only to then reduce that to strictly the ones I used
+		- used get "wishlist_user", to "wishlists#user" to then ensure that you can access the user index
 
 
 

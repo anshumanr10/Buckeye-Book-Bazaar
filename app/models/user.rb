@@ -6,7 +6,7 @@ class User < ApplicationRecord
          :recoverable, :rememberable, :validatable
 
   # @author Sam Cubberly
-  # Creating a relationship with book purchases 
+  # Creating a relationship with book purchases, inverse_of calls the alias
   has_many :book_purchases, inverse_of: "seller"
   has_many :book_purchases, inverse_of: "buyer"
   has_many :wishlists

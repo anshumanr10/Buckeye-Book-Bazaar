@@ -1,4 +1,6 @@
-<%= form_with(model: @wishlist, html: { class: "btn-primary" }) do |form| %>
+<!-- @author Sam Cubberly - creates a new wishlist for the user, automatically filled in. -->
+
+<%= form_with model: @wishlist do |form| %>
 	<div style= "display: none;">
 		<%= form.label :user_id %>
 		<%= form.number_field :user_id, value: current_user.id %>

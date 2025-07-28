@@ -1,7 +1,7 @@
 =begin
 	Created Sam Cubberly 7/19/2025
-	Have a foreign key to the User
-		and needs a non-null, unique value for the book
+	Includes all of the books that users want to eventually get
+	No image included
 =end
 class Wishlist < ApplicationRecord
 	belongs_to :user
