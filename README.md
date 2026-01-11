@@ -1,28 +1,49 @@
-# Project-6-MasterRubyInsane
+# Buckeye Book Bazaar
+**Project-6-MasterRubyInsane (Final Project)**
+- Contributors: Anshuman Ranjan, Samuel Cubberly, Yunfeng Wang, Oliver Shen
+## Description (@author Anshuman Ranjan)
+A web application that allows OSU students to buy and sell used books.
 
-# Description (@author Anshuman Ranjan)
-Title: Buckeye Book Bazaar  
-Description: A web application that allows OSU students to buy and sell used books. 
+# How to Run (Terminal):
+- sudo apt update
+- sudo apt install -y rbenv build-essential git curl
+- sudo apt install -y nodejs npm
+- sudo apt install -y libssl-dev zlib1g-dev libreadline-dev libffi-dev libyaml-dev
 
-Getting Started: We utilized Ruby on Rails' built-in local development server for testing/viewing the site. To run a demo of the site:  
-- Clone project directory  
-- Open terminal and switch current directory to the project directory  
-- Ensure you have Ruby + Bundler Installed:
-    - rbenv install 3.2.2
-    - gem install bundler
-    - Install all required gems using:
-        - bundle install
-- Setup the database:
-    - rails db:create
-    - rails db:migrate
-- **IMPORTANT**: YOU NEED A MASTER KEY to access the project. Add the key below to the corresponding directory:
+- mkdir -p ~/.rbenv/plugins
+- rm -rf ~/.rbenv/plugins/ruby-build
+- git clone https://github.com/rbenv/ruby-build.git ~/.rbenv/plugins/ruby-build
+
+- echo 'export PATH="$HOME/.rbenv/plugins/ruby-build/bin:$PATH"' >> ~/.bashrc
+- echo 'eval "$(rbenv init -)"' >> ~/.bashrc
+- source ~/.bashrc
+
+- command -v rbenv
+- command -v ruby-build
+- ruby-build --version
+
+- rbenv install 3.3.3
+- rbenv rehash
+- ruby -v
+
+**IMPORTANT**: YOU NEED A MASTER KEY to access the project. Add the key below to the corresponding directory:
     - /config/master.key = 8371d36d4bae19004e901cb32dcbd509
     - Contact project owner (Anshuman Ranjan: ranjan.33@osu.edu) for issues regarding the key
-- Begin the rails server:
-    - rails server
-    - In your browser, visit: http://localhost:3000
 
-How to Navigate the site:  
+- printf "%s" "8371d36d4bae19004e901cb32dcbd509" > config/master.key
+- chmod 600 config/master.key
+
+- gem install bundler
+- rbenv rehash
+- bundle config set --local path vendor/bundle
+- bundle install
+
+- bundle exec rails db:create
+- bundle exec rails db:migrate
+- bundle exec rails server
+- In your browser, visit: http://localhost:3000
+
+# How to Navigate the site:  
 - Our site requires you to create an account using a "@osu.edu" email address (the email doesn't actually have to exist, so you can use "test@osu.edu")
     - The site will use cookies to generate an ActiveSession (Devise). Disabling cookies will prevent you from logging in/ signing up
     - You will have access to all the buttons/features of the site until you hit logout in the left banner, after which you will need to sign up/sign in again
@@ -32,9 +53,6 @@ Limitations:
     - User.all (find your account's user_id)
     - User.delete {your_user_id}
     - Create a new account
-    
-
-    
   
 # Managers
 Overall Project Manager:  Anshuman Ranjan  
